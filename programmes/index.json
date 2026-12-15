@@ -1,0 +1,8 @@
+{
+  "postes": [
+    { "id": "gardien",   "nom": "Gardien",   "icone": "🧤", "fichier": "gardien.json" },
+    { "id": "defenseur", "nom": "Défenseur", "icone": "🛡️", "fichier": "defenseur.json" },
+    { "id": "milieu",    "nom": "Milieu",    "icone": "🎯", "fichier": "milieu.json" },
+    { "id": "attaquant", "nom": "Attaquant", "icone": "⚡", "fichier": "attaquant.json" }
+  ]
+}

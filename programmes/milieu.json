@@ -1,0 +1,58 @@
+{
+  "id": "milieu",
+  "nom": "Milieu de terrain",
+  "description": "4 semaines, 3 séances de 20 minutes par semaine pour mieux toucher le ballon et tenir le rythme.",
+  "materiel": ["1 ballon", "1 mur", "6 plots (ou bouteilles)", "un chrono (téléphone)"],
+  "test": {
+    "nom": "Slalom chronométré",
+    "description": "6 plots en ligne espacés de 1,5 m. Slalom aller-retour balle au pied, chronométré. Le plus rapide est le meilleur.",
+    "unite": "secondes",
+    "meilleur": "bas"
+  },
+  "conseils": [
+    "Échauffe-toi 3 minutes avant chaque séance.",
+    "Avant chaque contrôle, jette un coup d'œil par-dessus ton épaule : c'est le réflexe des bons milieux.",
+    "Touche le ballon avec les deux pieds.",
+    "Laisse au moins un jour de repos entre deux séances."
+  ],
+  "seances": [
+    {
+      "id": "A",
+      "titre": "Passes et contrôles",
+      "objectif": "Toucher juste et vite",
+      "exercices": [
+        { "nom": "Passes deux touches", "dosage": "2 × 1 min", "description": "Contrôle puis passe contre le mur, en alternant les pieds." },
+        { "nom": "Passes en une touche", "dosage": "2 × 30 s", "description": "Renvoyer directement sans contrôler, à 3 m du mur." },
+        { "nom": "Contrôle orienté et prise d'info", "dosage": "2 × 10 par côté", "description": "Regarder par-dessus l'épaule avant que le ballon arrive, puis contrôler en orientant vers un plot." },
+        { "nom": "Passes longues", "dosage": "10 passes", "description": "Viser un plot à 20 m, avec les deux pieds." }
+      ]
+    },
+    {
+      "id": "B",
+      "titre": "Conduite et endurance",
+      "objectif": "Garder le ballon en mouvement",
+      "exercices": [
+        { "nom": "Slalom", "dosage": "6 passages", "description": "Slalom entre 6 plots, intérieur et extérieur du pied, le plus près possible des plots." },
+        { "nom": "Changements de rythme", "dosage": "6 × 20 m", "description": "Conduite lente, puis accélération sur 5 m, puis de nouveau lente." },
+        { "nom": "Fractionné court", "dosage": "2 × 6 (15 s / 15 s)", "description": "15 s de course rapide, 15 s de marche. 2 minutes de repos entre les deux séries." }
+      ]
+    },
+    {
+      "id": "C",
+      "titre": "Gainage et jonglage",
+      "objectif": "Équilibre et toucher de balle",
+      "exercices": [
+        { "nom": "Planche", "dosage": "3 × 20 à 30 s", "description": "Sur les avant-bras, le corps bien droit." },
+        { "nom": "Gainage latéral", "dosage": "2 × 20 s par côté", "description": "Sur un avant-bras, les hanches levées." },
+        { "nom": "Jonglage", "dosage": "5 min", "description": "Pied droit, pied gauche, puis alterner. Note ton record." },
+        { "nom": "Mobilité", "dosage": "5 min", "description": "Fentes, rotations de hanches, étirements." }
+      ]
+    }
+  ],
+  "semaines": [
+    { "numero": 1, "focus": "Apprendre les gestes", "consigne": "Qualité de passe avant tout." },
+    { "numero": 2, "focus": "Prise d'info", "consigne": "Regarde par-dessus l'épaule à chaque contrôle, sans exception." },
+    { "numero": 3, "focus": "Accélérer", "consigne": "Rapproche-toi du mur et passe plus vite." },
+    { "numero": 4, "focus": "Enchaîner", "consigne": "Moins de repos entre les exercices. Fais le test et compare avec la semaine 1." }
+  ]
+}

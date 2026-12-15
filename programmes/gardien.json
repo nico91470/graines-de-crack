@@ -1,0 +1,60 @@
+{
+  "id": "gardien",
+  "nom": "Gardien de but",
+  "description": "4 semaines, 3 séances de 20 minutes par semaine. Tout se fait seul avec un ballon, un mur et quelques plots.",
+  "materiel": ["1 ballon", "1 mur", "4 à 6 plots (ou bouteilles)", "1 balle de tennis", "un coin d'herbe pour plonger"],
+  "test": {
+    "nom": "Captes au mur en 30 secondes",
+    "description": "À 2 m du mur, lancer et capter à deux mains le plus de fois possible en 30 s. Un ballon qui tombe ne compte pas.",
+    "unite": "captes",
+    "meilleur": "haut"
+  },
+  "conseils": [
+    "Échauffe-toi 3 minutes avant chaque séance : petites foulées, montées de genoux, rotations des bras.",
+    "La qualité avant la vitesse : un geste propre lentement vaut mieux qu'un geste raté vite.",
+    "Fais le test une fois par semaine, toujours dans les mêmes conditions.",
+    "Laisse au moins un jour de repos entre deux séances."
+  ],
+  "seances": [
+    {
+      "id": "A",
+      "titre": "Mains et réflexes",
+      "objectif": "Des mains sûres et rapides",
+      "exercices": [
+        { "nom": "Captes au mur", "dosage": "3 × 1 min", "description": "À 2-3 m du mur, lancer et capter à deux mains, les mains en forme de W derrière le ballon. Alterner hauteur de poitrine et au-dessus de la tête." },
+        { "nom": "Ballons au sol", "dosage": "3 × 10", "description": "Faire rouler le ballon contre le mur, se baisser jambes fléchies et récupérer à deux mains, le corps derrière le ballon." },
+        { "nom": "Retournement", "dosage": "3 × 8", "description": "Dos au mur à 3 m, lancer le ballon en arrière contre le mur, se retourner vite et capter." },
+        { "nom": "Balle de tennis", "dosage": "2 × 1 min", "description": "Lancer la balle de tennis contre le mur et la rattraper d'une main, en alternant main droite et main gauche." }
+      ]
+    },
+    {
+      "id": "B",
+      "titre": "Appuis et explosivité",
+      "objectif": "Être rapide sur ses jambes",
+      "exercices": [
+        { "nom": "Pas chassés", "dosage": "4 allers-retours", "description": "Entre deux plots espacés de 4 m, en pas chassés, sans croiser les pieds, le buste face au jeu." },
+        { "nom": "Sauts latéraux", "dosage": "3 × 10", "description": "Sauter de côté par-dessus un obstacle bas (plot couché, sac), atterrir sur l'avant des pieds et repartir aussitôt." },
+        { "nom": "Départs en sprint", "dosage": "6 départs", "description": "En position de gardien (jambes fléchies, mains devant), sprinter 5 m au signal. Récupérer 30 s entre chaque." },
+        { "nom": "Plongeons sur l'herbe", "dosage": "2 × 5 de chaque côté", "description": "À genoux puis accroupi, plonger sur le côté avec un ballon posé au sol. Tomber sur le côté du corps, jamais sur le ventre ou le coude." }
+      ]
+    },
+    {
+      "id": "C",
+      "titre": "Gainage, souplesse et jeu au pied",
+      "objectif": "Un corps solide et un bon pied",
+      "exercices": [
+        { "nom": "Planche", "dosage": "3 × 20 à 30 s", "description": "Sur les avant-bras, le corps bien droit de la tête aux talons, sans creuser le dos." },
+        { "nom": "Gainage latéral", "dosage": "2 × 20 s par côté", "description": "Sur un avant-bras, le corps aligné, les hanches levées." },
+        { "nom": "Passes au mur", "dosage": "2 × 20 par pied", "description": "Passes à l'intérieur du pied contre le mur, contrôle puis passe. Les deux pieds." },
+        { "nom": "Relances à la main", "dosage": "10 relances", "description": "Viser un plot à 10-15 m en relance à la main, roulée puis lancée par-dessus l'épaule." },
+        { "nom": "Mobilité des hanches", "dosage": "5 min", "description": "Fentes avant lentes, ouvertures de hanches, étirements des fessiers et des adducteurs." }
+      ]
+    }
+  ],
+  "semaines": [
+    { "numero": 1, "focus": "Apprendre les gestes", "consigne": "Rythme tranquille. Concentre-toi sur la position des mains et des pieds." },
+    { "numero": 2, "focus": "Gagner en régularité", "consigne": "Mêmes exercices, mais essaie de ne plus faire tomber le ballon." },
+    { "numero": 3, "focus": "Accélérer", "consigne": "Rapproche-toi du mur d'un pas et va plus vite sur les appuis." },
+    { "numero": 4, "focus": "Enchaîner", "consigne": "Enchaîne les exercices avec moins de repos. Fais le test et compare avec la semaine 1." }
+  ]
+}

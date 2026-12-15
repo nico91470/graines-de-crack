@@ -1,0 +1,118 @@
+:root {
+  --vert: #0f3d2e;
+  --vert-clair: #1f7a55;
+  --accent: #f5c542;
+  --fond: #f4f6f3;
+  --carte: #ffffff;
+  --texte: #1b1f1d;
+  --muted: #66706b;
+  --bord: #dde3df;
+  --rayon: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px calc(12px) 16px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: var(--vert); color: #fff;
+}
+.topbar h1 { font-size: 1.15rem; margin: 0; }
+.topbar .link { color: #fff; }
+
+main { padding: 16px; max-width: 640px; margin: 0 auto; }
+
+h2 { font-size: 1.3rem; margin: 4px 0 4px; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 14px;
+  margin: 12px 0;
+}
+
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+input[type=text], input[type=number] {
+  width: 100%; font-size: 1rem; padding: 12px;
+  border: 1px solid var(--bord); border-radius: 10px; background: #fff;
+}
+
+.btn {
+  display: inline-block; border: 0; cursor: pointer;
+  background: var(--vert-clair); color: #fff;
+  font-size: 1rem; font-weight: 600;
+  padding: 12px 18px; border-radius: 10px;
+}
+.btn:disabled { opacity: .4; }
+.btn.large { width: 100%; margin-top: 16px; }
+.link { background: none; border: 0; color: var(--vert-clair); font-size: .95rem; cursor: pointer; padding: 6px; }
+.danger { color: #b3261e; }
+
+.postes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.poste {
+  border: 2px solid var(--bord); border-radius: var(--rayon); background: #fff;
+  padding: 16px 8px; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.poste span { display: block; font-size: 1.8rem; margin-bottom: 4px; }
+.poste.actif { border-color: var(--vert-clair); background: #e8f4ee; }
+
+.progression { height: 10px; background: var(--bord); border-radius: 99px; overflow: hidden; margin: 8px 0 4px; }
+.progression div { height: 100%; background: var(--accent); transition: width .3s; }
+
+.onglets { display: flex; gap: 6px; overflow-x: auto; margin: 16px 0 8px; }
+.onglet {
+  flex: 1; min-width: 70px; border: 1px solid var(--bord); background: #fff;
+  border-radius: 99px; padding: 8px 10px; font-weight: 600; cursor: pointer; font-size: .9rem;
+}
+.onglet.actif { background: var(--vert); color: #fff; border-color: var(--vert); }
+.onglet .ok { color: var(--accent); }
+
+.consigne { background: #fff8e1; border-color: #f2df9b; }
+
+.seance summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+}
+.seance summary::-webkit-details-marker { display: none; }
+.seance .lettre {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: var(--fond); border: 2px solid var(--bord);
+}
+.seance.faite .lettre { background: var(--vert-clair); border-color: var(--vert-clair); color: #fff; }
+.seance .titre { flex: 1; }
+.seance .titre strong { display: block; }
+
+.exercice { border-top: 1px solid var(--bord); padding: 10px 0; }
+.exercice:first-of-type { margin-top: 10px; }
+.exercice .tete { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+.exercice .dosage { color: var(--vert-clair); white-space: nowrap; }
+.exercice p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+
+.test-saisie { display: flex; gap: 8px; }
+.test-saisie input { flex: 1; }
+
+.historique { list-style: none; padding: 0; margin: 10px 0 0; }
+.historique li { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--bord); font-size: .95rem; }
+.record { color: var(--vert-clair); font-weight: 700; }
+
+ul.conseils { padding-left: 18px; margin: 0; }
+ul.conseils li { margin: 4px 0; }
+
+.foot { text-align: center; padding: 20px 16px 40px; color: var(--muted); font-size: .85rem; }
+.foot p { margin: 0 0 6px; }

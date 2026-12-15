@@ -1,0 +1,57 @@
+{
+  "id": "attaquant",
+  "nom": "Attaquant",
+  "description": "4 semaines, 3 séances de 20 minutes par semaine pour frapper juste et faire la différence.",
+  "materiel": ["1 ballon (2 c'est mieux)", "1 mur ou 1 but", "4 à 6 plots (ou bouteilles)", "de quoi marquer une cible (craie, scotch)"],
+  "test": {
+    "nom": "Cibles touchées sur 10 frappes",
+    "description": "Marquer une cible d'environ 1 m sur le mur ou dans un coin du but. À 10 m, 10 frappes (5 de chaque pied). Compter les frappes dans la cible.",
+    "unite": "cibles",
+    "meilleur": "haut"
+  },
+  "conseils": [
+    "Échauffe-toi 3 minutes avant chaque séance.",
+    "Pour frapper : pied d'appui à côté du ballon, cheville verrouillée, regard sur le ballon au moment de la frappe.",
+    "La précision avant la puissance.",
+    "Laisse au moins un jour de repos entre deux séances."
+  ],
+  "seances": [
+    {
+      "id": "A",
+      "titre": "Frappe",
+      "objectif": "Cadrer à tous les coups",
+      "exercices": [
+        { "nom": "Frappes à l'arrêt", "dosage": "2 × 10", "description": "Frappes de l'intérieur du pied vers la cible, puis du coup de pied. Les deux pieds." },
+        { "nom": "Frappes en mouvement", "dosage": "10 frappes", "description": "Conduire le ballon sur 5 m puis frapper sans s'arrêter." },
+        { "nom": "Reprises", "dosage": "2 × 8", "description": "Lancer le ballon contre le mur et le reprendre au rebond, en contrôlant la direction." }
+      ]
+    },
+    {
+      "id": "B",
+      "titre": "Vitesse et dribble",
+      "objectif": "Éliminer son adversaire",
+      "exercices": [
+        { "nom": "Départs 10 m", "dosage": "6 départs", "description": "Sprint de 10 m depuis différentes positions : de face, de dos, assis. Récupérer 30 s entre chaque." },
+        { "nom": "Feintes devant un plot", "dosage": "3 × 5 par feinte", "description": "Devant un plot : passement de jambe, crochet intérieur, crochet extérieur, puis accélération sur 5 m." },
+        { "nom": "Dribble et frappe", "dosage": "8 répétitions", "description": "Feinte devant le plot, accélération, puis frappe vers la cible." }
+      ]
+    },
+    {
+      "id": "C",
+      "titre": "Gainage, jonglage et jeu de tête",
+      "objectif": "Équilibre et finition",
+      "exercices": [
+        { "nom": "Planche", "dosage": "3 × 20 à 30 s", "description": "Sur les avant-bras, le corps bien droit." },
+        { "nom": "Gainage latéral", "dosage": "2 × 20 s par côté", "description": "Sur un avant-bras, les hanches levées." },
+        { "nom": "Jonglage", "dosage": "5 min", "description": "Battre ton record." },
+        { "nom": "Tête vers la cible", "dosage": "2 × 10", "description": "Lancer le ballon et le reprendre de la tête vers le bas de la cible, avec le front et les yeux ouverts." }
+      ]
+    }
+  ],
+  "semaines": [
+    { "numero": 1, "focus": "Apprendre les gestes", "consigne": "Prends le temps de bien placer ton pied d'appui." },
+    { "numero": 2, "focus": "Le mauvais pied", "consigne": "Fais deux fois plus de frappes avec ton mauvais pied." },
+    { "numero": 3, "focus": "Accélérer", "consigne": "Frappe plus vite après le contrôle ou la feinte." },
+    { "numero": 4, "focus": "Enchaîner", "consigne": "Moins de repos entre les exercices. Fais le test et compare avec la semaine 1." }
+  ]
+}

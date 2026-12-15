@@ -1,0 +1,59 @@
+{
+  "id": "defenseur",
+  "nom": "Défenseur",
+  "description": "4 semaines, 3 séances de 20 minutes par semaine pour être solide dans les duels et propre à la relance.",
+  "materiel": ["1 ballon", "1 mur", "4 à 6 plots (ou bouteilles)"],
+  "test": {
+    "nom": "Passes au mur en 30 secondes",
+    "description": "À 3 m du mur, en alternant pied droit et pied gauche, compter les passes réussies en 30 s.",
+    "unite": "passes",
+    "meilleur": "haut"
+  },
+  "conseils": [
+    "Échauffe-toi 3 minutes avant chaque séance.",
+    "En position défensive : jambes fléchies, appuis décalés, poids du corps vers l'avant.",
+    "Utilise toujours tes deux pieds, même si l'un est plus faible.",
+    "Laisse au moins un jour de repos entre deux séances."
+  ],
+  "seances": [
+    {
+      "id": "A",
+      "titre": "Technique de relance",
+      "objectif": "Une relance propre des deux pieds",
+      "exercices": [
+        { "nom": "Contrôle orienté", "dosage": "2 × 15 par pied", "description": "Passe au mur, contrôle de l'intérieur du pied en orientant le ballon sur le côté, puis passe." },
+        { "nom": "Passes longues", "dosage": "2 × 10", "description": "Viser un plot à 20 m. Pied d'appui à côté du ballon, frapper avec le coup de pied." },
+        { "nom": "Jonglage", "dosage": "5 min", "description": "Battre ton record, pieds puis cuisses." },
+        { "nom": "Jeu de tête", "dosage": "2 × 10", "description": "Lancer le ballon en l'air et le renvoyer de la tête vers le mur, les yeux ouverts et avec le front." }
+      ]
+    },
+    {
+      "id": "B",
+      "titre": "Appuis défensifs",
+      "objectif": "Ne pas se faire éliminer",
+      "exercices": [
+        { "nom": "Pas chassés défensifs", "dosage": "4 × 30 s", "description": "Entre deux plots à 5 m, en position défensive basse, sans croiser les pieds." },
+        { "nom": "Course arrière et demi-tour", "dosage": "6 répétitions", "description": "Reculer 5 m en courant en arrière, pivoter et sprinter 10 m." },
+        { "nom": "Changements de direction", "dosage": "5 parcours", "description": "Parcours en T : sprint 5 m, pas chassés à gauche puis à droite, recul." },
+        { "nom": "Sauts verticaux", "dosage": "3 × 8", "description": "Sauter le plus haut possible bras levés, comme pour un duel aérien. Atterrir en douceur." }
+      ]
+    },
+    {
+      "id": "C",
+      "titre": "Gainage et conduite",
+      "objectif": "Un corps solide pour les duels",
+      "exercices": [
+        { "nom": "Planche", "dosage": "3 × 20 à 30 s", "description": "Sur les avant-bras, le corps bien droit." },
+        { "nom": "Gainage latéral", "dosage": "2 × 20 s par côté", "description": "Sur un avant-bras, les hanches levées." },
+        { "nom": "Conduite et passe", "dosage": "5 allers-retours", "description": "Conduire le ballon sur 15 m, puis passe au mur et contrôle." },
+        { "nom": "Mobilité", "dosage": "5 min", "description": "Fentes, étirements des ischio-jambiers et des adducteurs." }
+      ]
+    }
+  ],
+  "semaines": [
+    { "numero": 1, "focus": "Apprendre les gestes", "consigne": "Prends le temps de bien placer ton corps." },
+    { "numero": 2, "focus": "Les deux pieds", "consigne": "Fais deux fois plus de répétitions avec ton mauvais pied." },
+    { "numero": 3, "focus": "Accélérer", "consigne": "Va plus vite sur les appuis et les passes." },
+    { "numero": 4, "focus": "Enchaîner", "consigne": "Moins de repos entre les exercices. Fais le test et compare avec la semaine 1." }
+  ]
+}
