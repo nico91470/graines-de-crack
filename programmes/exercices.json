@@ -1,0 +1,493 @@
+{
+  "exercices": {
+    "jongle-record": {
+      "nom": "Jonglage record",
+      "dosage": "5 min",
+      "requis": [],
+      "description": "Pieds alternés, le ballon pas plus haut que la tête. Note ton meilleur score de la séance."
+    },
+    "jongle-surfaces": {
+      "nom": "Jonglage toutes surfaces",
+      "dosage": "4 × 1 min",
+      "requis": [],
+      "description": "1 minute pied droit seul, 1 minute pied gauche seul, 1 minute cuisses, 1 minute pied-cuisse-tête."
+    },
+    "jongle-controle": {
+      "nom": "Jongle et amorti",
+      "dosage": "2 × 10",
+      "requis": [],
+      "description": "3 jongles, puis lancer le ballon plus haut et l'amortir au sol en un seul contact. Alterner les pieds."
+    },
+    "bm-toe-taps": {
+      "nom": "Touches de semelle",
+      "dosage": "3 × 30 s",
+      "requis": [],
+      "description": "Poser la semelle sur le dessus du ballon, pied droit puis pied gauche, le plus vite possible sans faire bouger le ballon."
+    },
+    "bm-interieurs": {
+      "nom": "Va-et-vient intérieur",
+      "dosage": "3 × 30 s",
+      "requis": [],
+      "description": "Faire passer le ballon d'un pied à l'autre avec l'intérieur, sur l'avant des pieds, genoux fléchis."
+    },
+    "bm-semelle": {
+      "nom": "Roulettes de semelle",
+      "dosage": "2 × 30 s par pied",
+      "requis": [],
+      "description": "Faire rouler le ballon sur le côté avec la semelle, puis le ramener avec l'intérieur de l'autre pied."
+    },
+    "bm-tirage-v": {
+      "nom": "Tirage en V",
+      "dosage": "2 × 10 par pied",
+      "requis": [],
+      "description": "Tirer le ballon en arrière avec la semelle, puis le repousser vers l'avant en diagonale avec l'intérieur du même pied."
+    },
+    "bm-croqueta": {
+      "nom": "La croqueta",
+      "dosage": "2 × 10",
+      "requis": [],
+      "description": "En avançant, faire passer rapidement le ballon de l'intérieur d'un pied à l'intérieur de l'autre pour éviter un adversaire imaginaire."
+    },
+    "conduite-8": {
+      "nom": "Conduite en 8",
+      "dosage": "3 × 1 min",
+      "requis": [],
+      "description": "Poser deux objets (plots, bouteilles, chaussures) à 3 m et tourner autour en 8, en touchant le ballon à chaque pas. Changer de pied à chaque tour."
+    },
+    "slalom": {
+      "nom": "Slalom",
+      "dosage": "6 passages",
+      "requis": [
+        "espace"
+      ],
+      "description": "6 objets en ligne espacés de 1,5 m. Slalom aller-retour, intérieur et extérieur du pied, le plus près possible des objets."
+    },
+    "passes-mur": {
+      "nom": "Passes au mur",
+      "dosage": "2 × 1 min",
+      "requis": [
+        "mur"
+      ],
+      "description": "Contrôle puis passe contre le mur, à 3 m, en alternant pied droit et pied gauche."
+    },
+    "passes-partenaire": {
+      "nom": "Passes à deux",
+      "dosage": "2 × 1 min",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Contrôle puis passe avec ton partenaire à 5 m, en alternant pied droit et pied gauche."
+    },
+    "une-touche-mur": {
+      "nom": "Passes en une touche",
+      "dosage": "2 × 30 s",
+      "requis": [
+        "mur"
+      ],
+      "description": "Renvoyer directement contre le mur sans contrôler, à 3 m."
+    },
+    "une-touche-partenaire": {
+      "nom": "Une touche à deux",
+      "dosage": "2 × 30 s",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Ton partenaire te fait des passes, tu les remises directement, sans contrôle."
+    },
+    "controle-mur": {
+      "nom": "Contrôle orienté",
+      "dosage": "2 × 10 par côté",
+      "requis": [
+        "mur"
+      ],
+      "description": "Regarder par-dessus l'épaule avant que le ballon revienne du mur, puis contrôler en orientant le ballon sur le côté."
+    },
+    "controle-partenaire": {
+      "nom": "Contrôle orienté à deux",
+      "dosage": "2 × 10 par côté",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Ton partenaire lève une main au moment de la passe : contrôle en orientant le ballon du côté de la main levée."
+    },
+    "autopasse-controle": {
+      "nom": "Auto-passe et contrôle",
+      "dosage": "2 × 10",
+      "requis": [],
+      "description": "Lancer le ballon à la main au-dessus de toi, jeter un coup d'œil derrière toi, puis contrôler à la retombée en orientant le ballon."
+    },
+    "passes-longues": {
+      "nom": "Passes longues",
+      "dosage": "10 passes",
+      "requis": [
+        "espace"
+      ],
+      "description": "Viser un objet à 20 m avec le coup de pied, des deux pieds. Aller rechercher le ballon en trottinant."
+    },
+    "passes-longues-partenaire": {
+      "nom": "Passes longues à deux",
+      "dosage": "10 passes",
+      "requis": [
+        "partenaire",
+        "espace"
+      ],
+      "description": "Passes longues avec ton partenaire à 15-20 m, des deux pieds."
+    },
+    "tete-mur": {
+      "nom": "Jeu de tête au mur",
+      "dosage": "2 × 10",
+      "requis": [
+        "mur"
+      ],
+      "description": "Lancer le ballon contre le mur et le renvoyer de la tête, avec le front, les yeux ouverts."
+    },
+    "tete-partenaire": {
+      "nom": "Jeu de tête à deux",
+      "dosage": "2 × 10",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Ton partenaire lance le ballon à la main, tu le renvoies de la tête dans ses mains."
+    },
+    "tete-auto": {
+      "nom": "Jongles de la tête",
+      "dosage": "2 × 10",
+      "requis": [],
+      "description": "Lancer le ballon et faire des petites têtes successives, avec le front, les yeux ouverts."
+    },
+    "frappes-but": {
+      "nom": "Frappes au but",
+      "dosage": "2 × 10",
+      "requis": [
+        "but"
+      ],
+      "description": "Viser les coins du but, intérieur puis coup de pied. 5 frappes de chaque pied par série."
+    },
+    "frappes-mur": {
+      "nom": "Frappes vers une cible",
+      "dosage": "2 × 10",
+      "requis": [
+        "mur"
+      ],
+      "description": "Marquer une cible d'environ 1 m sur le mur. Viser la cible à 8-10 m, des deux pieds."
+    },
+    "frappes-improvisees": {
+      "nom": "Frappes dans un but improvisé",
+      "dosage": "2 × 10",
+      "requis": [
+        "espace"
+      ],
+      "description": "Deux sacs ou bouteilles à 2 m l'un de l'autre font un but. Frapper à 8 m, puis aller rechercher le ballon."
+    },
+    "geste-frappe": {
+      "nom": "Le geste de frappe",
+      "dosage": "2 × 10 par jambe",
+      "requis": [],
+      "description": "Sans ballon : pied d'appui posé, balancier de la jambe de frappe, cheville verrouillée, finir en équilibre 2 secondes sur la jambe d'appui."
+    },
+    "reprises-mur": {
+      "nom": "Reprises",
+      "dosage": "2 × 8",
+      "requis": [
+        "mur"
+      ],
+      "description": "Lancer le ballon contre le mur et le reprendre au rebond, en contrôlant la direction."
+    },
+    "reprises-partenaire": {
+      "nom": "Reprises à deux",
+      "dosage": "2 × 8",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Ton partenaire lance le ballon à la main, tu le reprends de volée dans ses bras."
+    },
+    "volee-auto": {
+      "nom": "Auto-volée",
+      "dosage": "2 × 8",
+      "requis": [
+        "espace"
+      ],
+      "description": "Lâcher le ballon des mains et le frapper de volée vers une cible improvisée, puis aller le rechercher."
+    },
+    "feintes": {
+      "nom": "Feintes et accélération",
+      "dosage": "3 × 5 par feinte",
+      "requis": [],
+      "description": "Devant un objet (plot, bouteille) : passement de jambe, crochet intérieur, crochet extérieur, puis accélération sur 3 pas."
+    },
+    "sprints": {
+      "nom": "Départs en sprint",
+      "dosage": "6 × 10 m",
+      "requis": [
+        "espace"
+      ],
+      "description": "Sprinter 10 m depuis différentes positions : de face, de dos, assis. Marcher pour revenir et récupérer."
+    },
+    "sprints-courts": {
+      "nom": "Départs explosifs",
+      "dosage": "6 × 5 m",
+      "requis": [],
+      "description": "En position basse, jambes fléchies, sprinter 5 m au signal. Récupérer 30 s entre chaque."
+    },
+    "montees-genoux": {
+      "nom": "Montées de genoux rapides",
+      "dosage": "6 × 10 s",
+      "requis": [],
+      "description": "Sur place, le plus vite possible, sur l'avant des pieds, bras actifs. 20 s de repos entre chaque."
+    },
+    "pas-chasses": {
+      "nom": "Pas chassés",
+      "dosage": "4 × 30 s",
+      "requis": [],
+      "description": "Entre deux objets espacés de 3-4 m, en position basse, sans croiser les pieds, le buste face au jeu."
+    },
+    "course-arriere": {
+      "nom": "Course arrière et demi-tour",
+      "dosage": "6 répétitions",
+      "requis": [
+        "espace"
+      ],
+      "description": "Reculer 5 m en courant en arrière, pivoter et sprinter 10 m."
+    },
+    "pas-defenseur": {
+      "nom": "Pas de défenseur sur place",
+      "dosage": "4 × 20 s",
+      "requis": [],
+      "description": "En position défensive basse : petits appuis rapides, puis un pas en arrière à gauche, puis à droite, au rythme d'une musique."
+    },
+    "fractionne": {
+      "nom": "Fractionné court",
+      "dosage": "2 × 6 (15 s / 15 s)",
+      "requis": [
+        "espace"
+      ],
+      "description": "15 s de course rapide, 15 s de marche. 2 minutes de repos entre les deux séries."
+    },
+    "fractionne-place": {
+      "nom": "Fractionné sur place",
+      "dosage": "2 × 6 (15 s / 15 s)",
+      "requis": [],
+      "description": "15 s en alternant montées de genoux et talons-fesses, 15 s de récupération. 2 minutes de repos entre les deux séries."
+    },
+    "appuis-carre": {
+      "nom": "Appuis en carré",
+      "dosage": "4 × 20 s",
+      "requis": [],
+      "description": "Imaginer un carré de 1 m au sol : toucher les 4 coins avec les pieds le plus vite possible, dans un sens puis dans l'autre."
+    },
+    "squats": {
+      "nom": "Squats",
+      "dosage": "3 × 12",
+      "requis": [],
+      "description": "Pieds largeur d'épaules, descendre comme pour s'asseoir, dos droit, genoux dans l'axe des pieds. Remonter en poussant dans les talons."
+    },
+    "fentes": {
+      "nom": "Fentes avant",
+      "dosage": "2 × 8 par jambe",
+      "requis": [],
+      "description": "Grand pas en avant, descendre le genou arrière près du sol sans le toucher, le genou avant au-dessus de la cheville."
+    },
+    "pompes": {
+      "nom": "Pompes adaptées",
+      "dosage": "3 × 8",
+      "requis": [],
+      "description": "Sur les genoux ou les mains posées sur un banc ou un lit. Le corps bien droit, descendre lentement la poitrine."
+    },
+    "planche": {
+      "nom": "Planche",
+      "dosage": "3 × 20 à 30 s",
+      "requis": [],
+      "description": "Sur les avant-bras, le corps bien droit de la tête aux talons, sans creuser le dos."
+    },
+    "gainage-lateral": {
+      "nom": "Gainage latéral",
+      "dosage": "2 × 20 s par côté",
+      "requis": [],
+      "description": "Sur un avant-bras, le corps aligné, les hanches levées."
+    },
+    "superman": {
+      "nom": "Superman",
+      "dosage": "3 × 10",
+      "requis": [],
+      "description": "Allongé sur le ventre, lever en même temps les bras et les jambes, tenir 2 secondes, redescendre lentement."
+    },
+    "pont-fessier": {
+      "nom": "Pont fessier",
+      "dosage": "3 × 12",
+      "requis": [],
+      "description": "Allongé sur le dos, genoux pliés, monter les hanches en serrant les fessiers, tenir 2 secondes."
+    },
+    "mountain-climbers": {
+      "nom": "Mountain climbers",
+      "dosage": "3 × 20 s",
+      "requis": [],
+      "description": "En position de pompe, ramener les genoux vers la poitrine l'un après l'autre, rapidement mais sans lever les fesses."
+    },
+    "sauts-squat": {
+      "nom": "Sauts groupés",
+      "dosage": "3 × 8",
+      "requis": [],
+      "description": "Descendre en squat puis sauter le plus haut possible. Atterrir en douceur sur l'avant des pieds, genoux fléchis."
+    },
+    "sauts-lateraux": {
+      "nom": "Sauts latéraux",
+      "dosage": "3 × 10",
+      "requis": [],
+      "description": "Sauter de côté par-dessus un obstacle bas (plot couché, sac), atterrir sur l'avant des pieds et repartir aussitôt."
+    },
+    "equilibre": {
+      "nom": "Équilibre sur une jambe",
+      "dosage": "2 × 30 s par jambe",
+      "requis": [],
+      "description": "Debout sur une jambe, genou légèrement fléchi. Trop facile ? Ferme les yeux ou fais des passes de la main avec un ballon."
+    },
+    "chaise": {
+      "nom": "La chaise",
+      "dosage": "3 × 20 s",
+      "requis": [
+        "mur"
+      ],
+      "description": "Dos contre le mur, cuisses parallèles au sol comme assis sur une chaise invisible."
+    },
+    "mobilite": {
+      "nom": "Mobilité et étirements",
+      "dosage": "5 min",
+      "requis": [],
+      "description": "Fentes lentes, ouvertures de hanches, étirements des cuisses, des mollets et des adducteurs. Respirer calmement."
+    },
+    "captes-mur": {
+      "nom": "Captes au mur",
+      "dosage": "3 × 1 min",
+      "requis": [
+        "mur"
+      ],
+      "description": "À 2-3 m du mur, lancer et capter à deux mains, les mains en forme de W derrière le ballon. Alterner hauteur de poitrine et au-dessus de la tête."
+    },
+    "captes-partenaire": {
+      "nom": "Captes à deux",
+      "dosage": "3 × 1 min",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Ton partenaire te lance ou te frappe doucement le ballon à hauteur de poitrine puis au-dessus de la tête. Mains en W derrière le ballon."
+    },
+    "captes-auto": {
+      "nom": "Captes en hauteur",
+      "dosage": "3 × 10",
+      "requis": [],
+      "description": "Lancer le ballon haut au-dessus de toi, sauter et le capter au point le plus haut, mains en W, en criant « à moi ! »."
+    },
+    "sol-mur": {
+      "nom": "Ballons au sol",
+      "dosage": "3 × 10",
+      "requis": [
+        "mur"
+      ],
+      "description": "Faire rouler le ballon contre le mur, se baisser jambes fléchies et récupérer à deux mains, le corps derrière le ballon."
+    },
+    "sol-partenaire": {
+      "nom": "Ballons au sol à deux",
+      "dosage": "3 × 10",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Ton partenaire fait rouler le ballon à gauche et à droite : se déplacer et récupérer à deux mains, le corps derrière le ballon."
+    },
+    "sol-auto": {
+      "nom": "Ramassages rapides",
+      "dosage": "3 × 10",
+      "requis": [],
+      "description": "Faire rouler le ballon devant toi d'une main, le rattraper en position basse à deux mains, le corps derrière le ballon."
+    },
+    "retournement-mur": {
+      "nom": "Retournement",
+      "dosage": "3 × 8",
+      "requis": [
+        "mur"
+      ],
+      "description": "Dos au mur à 3 m, lancer le ballon en arrière contre le mur, se retourner vite et capter."
+    },
+    "retournement-partenaire": {
+      "nom": "Retournement à deux",
+      "dosage": "3 × 8",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Dos à ton partenaire : il crie « hop » en lançant, tu te retournes et tu captes."
+    },
+    "mains-croisees": {
+      "nom": "Mains rapides",
+      "dosage": "3 × 30 s",
+      "requis": [],
+      "description": "Faire passer le ballon d'une main à l'autre autour de la taille, puis autour des genoux, le plus vite possible sans le faire tomber."
+    },
+    "tennis-mur": {
+      "nom": "Balle de tennis au mur",
+      "dosage": "2 × 1 min",
+      "requis": [
+        "tennis",
+        "mur"
+      ],
+      "description": "Lancer la balle de tennis contre le mur et la rattraper d'une main, en alternant main droite et main gauche."
+    },
+    "tennis-partenaire": {
+      "nom": "Balle de tennis à deux",
+      "dosage": "2 × 1 min",
+      "requis": [
+        "tennis",
+        "partenaire"
+      ],
+      "description": "Ton partenaire lâche la balle de tennis à hauteur d'épaule : rattrape-la avant le deuxième rebond."
+    },
+    "tennis-seul": {
+      "nom": "Jongle balle de tennis",
+      "dosage": "2 × 1 min",
+      "requis": [
+        "tennis"
+      ],
+      "description": "Lancer la balle de tennis d'une main et la rattraper de l'autre, en l'air puis après un rebond au sol."
+    },
+    "plongeons": {
+      "nom": "Plongeons sur l'herbe",
+      "dosage": "2 × 5 de chaque côté",
+      "requis": [
+        "herbe"
+      ],
+      "description": "À genoux puis accroupi, plonger sur le côté avec un ballon posé au sol. Tomber sur le côté du corps, jamais sur le ventre ou le coude."
+    },
+    "extensions": {
+      "nom": "Extensions latérales",
+      "dosage": "2 × 5 de chaque côté",
+      "requis": [],
+      "description": "À genoux sur un tapis ou un matelas, s'étendre sur le côté pour poser le ballon le plus loin possible, en tombant sur le côté du corps."
+    },
+    "relances-main": {
+      "nom": "Relances à la main",
+      "dosage": "10 relances",
+      "requis": [
+        "espace"
+      ],
+      "description": "Viser un objet à 10-15 m en relance à la main, roulée puis lancée par-dessus l'épaule."
+    },
+    "relances-partenaire": {
+      "nom": "Relances à deux",
+      "dosage": "10 relances",
+      "requis": [
+        "partenaire"
+      ],
+      "description": "Relancer à la main dans les pieds de ton partenaire, roulée puis lancée par-dessus l'épaule."
+    },
+    "lancers-precis": {
+      "nom": "Lancers précis",
+      "dosage": "10 lancers",
+      "requis": [],
+      "description": "Viser un objet (seau, carton) à 5 m avec une relance à la main roulée."
+    },
+    "lache-rattrape": {
+      "nom": "Lâcher-rattraper",
+      "dosage": "3 × 10",
+      "requis": [],
+      "description": "Bras tendus devant toi, tenir le ballon à hauteur d'épaule, le lâcher puis le rattraper avant qu'il touche le sol. Pour corser : commencer les mains sur la tête."
+    }
+  }
+}

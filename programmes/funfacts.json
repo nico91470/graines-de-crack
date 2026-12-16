@@ -1,22 +1,148 @@
 {
   "funfacts": [
-    { "postes": ["gardien"], "fait": "Lev Yachine est le seul gardien de l'histoire à avoir gagné le Ballon d'Or, en 1963. On le surnommait « l'Araignée noire » tant il semblait avoir huit bras.", "axe": "Tes mains sont ton arme : chaque capte propre au mur te rapproche des meilleurs." },
-    { "postes": ["gardien"], "fait": "Gianluigi Buffon a commencé comme milieu de terrain avant de devenir l'un des plus grands gardiens de tous les temps.", "axe": "Le jeu au pied compte aussi pour un gardien : ne zappe pas les passes au mur." },
-    { "postes": ["gardien"], "fait": "Manuel Neuer a révolutionné son poste en sortant très loin de son but pour jouer comme un défenseur de plus.", "axe": "Travaille tes relances : un bon gardien lance aussi les attaques." },
-    { "postes": ["gardien"], "fait": "Iker Casillas est devenu titulaire au Real Madrid vers 18 ans, en grande partie grâce à ses réflexes exceptionnels.", "axe": "Les réflexes se travaillent : l'exercice du retournement est fait pour ça." },
-    { "postes": ["gardien"], "fait": "Sur un penalty, le gardien qui plonge trop tôt donne la solution au tireur. Les meilleurs attendent le dernier moment.", "axe": "Reste sur tes appuis, jambes fléchies, et pars au dernier moment." },
-    { "postes": ["defenseur"], "fait": "Beaucoup de grands défenseurs font moins de tacles que les autres : ils sont si bien placés qu'ils n'en ont pas besoin.", "axe": "Le placement et les appuis valent mieux qu'un tacle glissé." },
-    { "postes": ["defenseur", "milieu"], "fait": "N'Golo Kanté est réputé pour récupérer un nombre impressionnant de ballons grâce à son endurance et sa lecture du jeu.", "axe": "Le fractionné te donne le moteur pour presser jusqu'à la fin du match." },
-    { "postes": ["milieu"], "fait": "Des chercheurs ont observé que les meilleurs milieux regardent autour d'eux bien plus souvent que les autres avant de recevoir le ballon.", "axe": "Avant chaque contrôle, jette un coup d'œil par-dessus ton épaule." },
-    { "postes": ["milieu"], "fait": "Zinédine Zidane a rendu célèbre la « roulette », un geste pour se retourner en gardant le ballon collé au pied.", "axe": "Un bon toucher de balle se construit avec des milliers de contacts : jongle, conduis, touche le ballon." },
-    { "postes": ["milieu", "attaquant"], "fait": "Lionel Messi garde le ballon très près de ses pieds quand il dribble, ce qui lui permet de changer de direction en un instant.", "axe": "En conduite, touche le ballon à chaque pas : plus il est proche, plus tu es dangereux." },
-    { "postes": ["attaquant"], "fait": "Kylian Mbappé est l'un des joueurs les plus rapides du monde, mais sa vitesse sert surtout parce qu'il sait quand accélérer.", "axe": "Travaille les changements de rythme : lent, puis explosion." },
-    { "postes": ["attaquant"], "fait": "Cristiano Ronaldo est célèbre pour sa détente : il marque beaucoup de buts de la tête en sautant plus haut que des défenseurs plus grands que lui.", "axe": "Les sauts et le gainage rendent tes têtes plus puissantes." },
-    { "postes": ["attaquant"], "fait": "La plupart des buts sont marqués en une ou deux touches, dans la surface. Les attaquants efficaces frappent vite et cadré.", "axe": "La précision avant la puissance : vise la cible à chaque frappe." },
-    { "postes": ["tous"], "fait": "Santi Cazorla était si bon des deux pieds que beaucoup de supporters ne savaient pas lequel était son pied fort.", "axe": "Chaque séance, donne du travail à ton mauvais pied." },
-    { "postes": ["tous"], "fait": "Un joueur de champ professionnel parcourt en moyenne 10 à 12 km pendant un match.", "axe": "L'endurance se construit petit à petit : sois régulier dans tes séances." },
-    { "postes": ["tous"], "fait": "Les joueurs pros utilisent souvent la visualisation : ils imaginent leurs gestes avant le match pour mieux les réussir.", "axe": "Avant de dormir, imagine-toi réussir ton meilleur geste." },
-    { "postes": ["tous"], "fait": "C'est pendant le sommeil que le corps récupère et se renforce. Les grands joueurs dorment beaucoup.", "axe": "Le repos fait partie de l'entraînement : respecte les jours sans séance." },
-    { "postes": ["tous"], "fait": "Johan Cruyff disait en substance que jouer simple est ce qu'il y a de plus difficile au football.", "axe": "Un geste simple réussi vaut mieux qu'un geste compliqué raté." }
+    {
+      "postes": [
+        "gardien"
+      ],
+      "fait": "Lev Yachine est le seul gardien de l'histoire à avoir gagné le Ballon d'Or, en 1963. On le surnommait « l'Araignée noire » tant il semblait avoir huit bras.",
+      "axe": "Tes mains sont ton arme : chaque capte propre au mur te rapproche des meilleurs."
+    },
+    {
+      "postes": [
+        "gardien"
+      ],
+      "fait": "Gianluigi Buffon a commencé comme milieu de terrain avant de devenir l'un des plus grands gardiens de tous les temps.",
+      "axe": "Le jeu au pied compte aussi pour un gardien : ne zappe pas les passes au mur."
+    },
+    {
+      "postes": [
+        "gardien"
+      ],
+      "fait": "Manuel Neuer a révolutionné son poste en sortant très loin de son but pour jouer comme un défenseur de plus.",
+      "axe": "Travaille tes relances : un bon gardien lance aussi les attaques."
+    },
+    {
+      "postes": [
+        "gardien"
+      ],
+      "fait": "Iker Casillas est devenu titulaire au Real Madrid vers 18 ans, en grande partie grâce à ses réflexes exceptionnels.",
+      "axe": "Les réflexes se travaillent : l'exercice du retournement est fait pour ça."
+    },
+    {
+      "postes": [
+        "gardien"
+      ],
+      "fait": "Sur un penalty, le gardien qui plonge trop tôt donne la solution au tireur. Les meilleurs attendent le dernier moment.",
+      "axe": "Reste sur tes appuis, jambes fléchies, et pars au dernier moment."
+    },
+    {
+      "postes": [
+        "defenseur"
+      ],
+      "fait": "Beaucoup de grands défenseurs font moins de tacles que les autres : ils sont si bien placés qu'ils n'en ont pas besoin.",
+      "axe": "Le placement et les appuis valent mieux qu'un tacle glissé."
+    },
+    {
+      "postes": [
+        "defenseur",
+        "milieu"
+      ],
+      "fait": "N'Golo Kanté est réputé pour récupérer un nombre impressionnant de ballons grâce à son endurance et sa lecture du jeu.",
+      "axe": "Le fractionné te donne le moteur pour presser jusqu'à la fin du match."
+    },
+    {
+      "postes": [
+        "milieu"
+      ],
+      "fait": "Des chercheurs ont observé que les meilleurs milieux regardent autour d'eux bien plus souvent que les autres avant de recevoir le ballon.",
+      "axe": "Avant chaque contrôle, jette un coup d'œil par-dessus ton épaule."
+    },
+    {
+      "postes": [
+        "milieu"
+      ],
+      "fait": "Zinédine Zidane a rendu célèbre la « roulette », un geste pour se retourner en gardant le ballon collé au pied.",
+      "axe": "Un bon toucher de balle se construit avec des milliers de contacts : jongle, conduis, touche le ballon."
+    },
+    {
+      "postes": [
+        "milieu",
+        "attaquant"
+      ],
+      "fait": "Lionel Messi garde le ballon très près de ses pieds quand il dribble, ce qui lui permet de changer de direction en un instant.",
+      "axe": "En conduite, touche le ballon à chaque pas : plus il est proche, plus tu es dangereux."
+    },
+    {
+      "postes": [
+        "attaquant"
+      ],
+      "fait": "Kylian Mbappé est l'un des joueurs les plus rapides du monde, mais sa vitesse sert surtout parce qu'il sait quand accélérer.",
+      "axe": "Travaille les changements de rythme : lent, puis explosion."
+    },
+    {
+      "postes": [
+        "attaquant"
+      ],
+      "fait": "Cristiano Ronaldo est célèbre pour sa détente : il marque beaucoup de buts de la tête en sautant plus haut que des défenseurs plus grands que lui.",
+      "axe": "Les sauts et le gainage rendent tes têtes plus puissantes."
+    },
+    {
+      "postes": [
+        "attaquant"
+      ],
+      "fait": "La plupart des buts sont marqués en une ou deux touches, dans la surface. Les attaquants efficaces frappent vite et cadré.",
+      "axe": "La précision avant la puissance : vise la cible à chaque frappe."
+    },
+    {
+      "postes": [
+        "tous"
+      ],
+      "fait": "Santi Cazorla était si bon des deux pieds que beaucoup de supporters ne savaient pas lequel était son pied fort.",
+      "axe": "Chaque séance, donne du travail à ton mauvais pied."
+    },
+    {
+      "postes": [
+        "tous"
+      ],
+      "fait": "Un joueur de champ professionnel parcourt en moyenne 10 à 12 km pendant un match.",
+      "axe": "L'endurance se construit petit à petit : sois régulier dans tes séances."
+    },
+    {
+      "postes": [
+        "tous"
+      ],
+      "fait": "Les joueurs pros utilisent souvent la visualisation : ils imaginent leurs gestes avant le match pour mieux les réussir.",
+      "axe": "Avant de dormir, imagine-toi réussir ton meilleur geste."
+    },
+    {
+      "postes": [
+        "tous"
+      ],
+      "fait": "C'est pendant le sommeil que le corps récupère et se renforce. Les grands joueurs dorment beaucoup.",
+      "axe": "Le repos fait partie de l'entraînement : respecte les jours sans séance."
+    },
+    {
+      "postes": [
+        "tous"
+      ],
+      "fait": "Johan Cruyff disait en substance que jouer simple est ce qu'il y a de plus difficile au football.",
+      "axe": "Un geste simple réussi vaut mieux qu'un geste compliqué raté."
+    },
+    {
+      "postes": [
+        "defenseur",
+        "milieu",
+        "attaquant"
+      ],
+      "fait": "Dans les années 1970, l'entraîneur néerlandais Wiel Coerver a créé une méthode où les jeunes répètent des milliers de touches de balle. Elle est encore utilisée dans beaucoup d'écoles de foot.",
+      "axe": "Les exercices de maîtrise de balle sont faits pour ça : quelques minutes chaque jour valent mieux qu'une longue séance de temps en temps."
+    },
+    {
+      "postes": [
+        "tous"
+      ],
+      "fait": "Il n'y a pas besoin d'haltères pour devenir costaud à ton âge : les jeunes joueurs des centres de formation travaillent surtout au poids du corps.",
+      "axe": "Squats, fentes et gainage bien faits te rendront plus solide dans les duels."
+    }
   ]
 }

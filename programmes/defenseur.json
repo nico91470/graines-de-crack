@@ -1,17 +1,12 @@
 {
   "id": "defenseur",
   "nom": "Défenseur",
-  "description": "4 semaines, 3 séances de 20 minutes par semaine pour être solide dans les duels et propre à la relance.",
-  "materiel": [
-    "1 ballon",
-    "1 mur",
-    "4 à 6 plots (ou bouteilles)"
-  ],
+  "description": "Solide dans les duels, maître des airs, propre à la relance. 3 quêtes de 20 minutes par chapitre.",
   "stats": [
     {
-      "id": "relance",
-      "nom": "Relance",
-      "icone": "🎯"
+      "id": "duel",
+      "nom": "Duel",
+      "icone": "⚔️"
     },
     {
       "id": "tete",
@@ -19,14 +14,19 @@
       "icone": "🦅"
     },
     {
-      "id": "appuis",
-      "nom": "Appuis",
-      "icone": "👟"
+      "id": "relance",
+      "nom": "Relance",
+      "icone": "🎯"
     },
     {
-      "id": "duel",
-      "nom": "Duel",
-      "icone": "⚔️"
+      "id": "toucher",
+      "nom": "Toucher de balle",
+      "icone": "✨"
+    },
+    {
+      "id": "physique",
+      "nom": "Physique",
+      "icone": "💪"
     },
     {
       "id": "gainage",
@@ -55,143 +55,153 @@
     }
   ],
   "test": {
-    "nom": "Passes au mur en 30 secondes",
-    "description": "À 3 m du mur, en alternant pied droit et pied gauche, compter les passes réussies en 30 s.",
-    "unite": "passes",
+    "nom": "Jonglage record",
+    "description": "Jongler le plus longtemps possible avec les pieds (cuisses autorisées). 3 essais, garder le meilleur.",
+    "unite": "jongles",
     "meilleur": "haut"
   },
   "conseils": [
-    "Échauffe-toi 3 minutes avant chaque séance.",
     "En position défensive : jambes fléchies, appuis décalés, poids du corps vers l'avant.",
-    "Utilise toujours tes deux pieds, même si l'un est plus faible.",
-    "Laisse au moins un jour de repos entre deux séances."
+    "Échauffe-toi 3 minutes avant chaque séance : petites foulées, montées de genoux, rotations des bras.",
+    "Pas de mur ou de partenaire ? L'appli adapte les exercices au matériel que tu as coché.",
+    "Pour le renforcement, la bonne technique compte plus que le nombre : arrête la série si le geste devient moins propre.",
+    "Laisse au moins un jour de repos entre deux séances, et dors bien : c'est là que le corps progresse."
   ],
   "seances": [
     {
       "id": "A",
-      "titre": "Technique de relance",
-      "objectif": "Une relance propre des deux pieds",
-      "exercices": [
-        {
-          "nom": "Contrôle orienté",
-          "dosage": "2 × 15 par pied",
-          "description": "Passe au mur, contrôle de l'intérieur du pied en orientant le ballon sur le côté, puis passe."
-        },
-        {
-          "nom": "Passes longues",
-          "dosage": "2 × 10",
-          "description": "Viser un plot à 20 m. Pied d'appui à côté du ballon, frapper avec le coup de pied."
-        },
-        {
-          "nom": "Jonglage",
-          "dosage": "5 min",
-          "description": "Battre ton record, pieds puis cuisses."
-        },
-        {
-          "nom": "Jeu de tête",
-          "dosage": "2 × 10",
-          "description": "Lancer le ballon en l'air et le renvoyer de la tête vers le mur, les yeux ouverts et avec le front."
-        }
-      ],
-      "quete": "Le Premier Relais",
+      "quete": "Infranchissable",
+      "titre": "Duels, tête et relance",
+      "objectif": "Ne jamais se faire éliminer",
       "stats": {
-        "relance": 4,
-        "tete": 2
-      }
+        "duel": 2,
+        "tete": 2,
+        "relance": 2
+      },
+      "exercices": [
+        [
+          "pas-chasses"
+        ],
+        [
+          "course-arriere",
+          "pas-defenseur"
+        ],
+        [
+          "tete-mur",
+          "tete-partenaire",
+          "tete-auto"
+        ],
+        [
+          "passes-mur",
+          "passes-partenaire",
+          "jongle-controle"
+        ],
+        [
+          "passes-longues-partenaire",
+          "passes-longues",
+          "autopasse-controle"
+        ],
+        [
+          "sauts-squat"
+        ]
+      ]
     },
     {
       "id": "B",
-      "titre": "Appuis défensifs",
-      "objectif": "Ne pas se faire éliminer",
-      "exercices": [
-        {
-          "nom": "Pas chassés défensifs",
-          "dosage": "4 × 30 s",
-          "description": "Entre deux plots à 5 m, en position défensive basse, sans croiser les pieds."
-        },
-        {
-          "nom": "Course arrière et demi-tour",
-          "dosage": "6 répétitions",
-          "description": "Reculer 5 m en courant en arrière, pivoter et sprinter 10 m."
-        },
-        {
-          "nom": "Changements de direction",
-          "dosage": "5 parcours",
-          "description": "Parcours en T : sprint 5 m, pas chassés à gauche puis à droite, recul."
-        },
-        {
-          "nom": "Sauts verticaux",
-          "dosage": "3 × 8",
-          "description": "Sauter le plus haut possible bras levés, comme pour un duel aérien. Atterrir en douceur."
-        }
-      ],
-      "quete": "Infranchissable",
+      "quete": "La Maîtrise",
+      "titre": "Jonglage et maîtrise de balle",
+      "objectif": "Le ballon devient une partie de ton corps",
       "stats": {
-        "appuis": 3,
-        "duel": 3
-      }
+        "toucher": 6
+      },
+      "exercices": [
+        [
+          "jongle-record"
+        ],
+        [
+          "bm-toe-taps"
+        ],
+        [
+          "bm-interieurs"
+        ],
+        [
+          "bm-semelle"
+        ],
+        [
+          "bm-tirage-v"
+        ],
+        [
+          "bm-croqueta"
+        ],
+        [
+          "slalom",
+          "conduite-8"
+        ]
+      ]
     },
     {
       "id": "C",
-      "titre": "Gainage et conduite",
-      "objectif": "Un corps solide pour les duels",
-      "exercices": [
-        {
-          "nom": "Planche",
-          "dosage": "3 × 20 à 30 s",
-          "description": "Sur les avant-bras, le corps bien droit."
-        },
-        {
-          "nom": "Gainage latéral",
-          "dosage": "2 × 20 s par côté",
-          "description": "Sur un avant-bras, les hanches levées."
-        },
-        {
-          "nom": "Conduite et passe",
-          "dosage": "5 allers-retours",
-          "description": "Conduire le ballon sur 15 m, puis passe au mur et contrôle."
-        },
-        {
-          "nom": "Mobilité",
-          "dosage": "5 min",
-          "description": "Fentes, étirements des ischio-jambiers et des adducteurs."
-        }
-      ],
-      "quete": "Le Bloc de Granit",
+      "quete": "Le Corps d'Acier",
+      "titre": "Renforcement au poids du corps",
+      "objectif": "Un corps solide pour gagner les duels et éviter les blessures",
       "stats": {
-        "gainage": 4,
-        "relance": 2
-      }
+        "physique": 3,
+        "gainage": 3
+      },
+      "exercices": [
+        [
+          "squats"
+        ],
+        [
+          "fentes"
+        ],
+        [
+          "pompes"
+        ],
+        [
+          "planche"
+        ],
+        [
+          "superman",
+          "pont-fessier"
+        ],
+        [
+          "sauts-squat"
+        ],
+        [
+          "mobilite"
+        ]
+      ]
     }
   ],
   "semaines": [
     {
       "numero": 1,
-      "focus": "Apprendre les gestes",
-      "consigne": "Prends le temps de bien placer ton corps.",
       "chapitre": "L'Éveil",
-      "histoire": "Découvre tes gestes. Chaque répétition propre te rend plus fort."
+      "histoire": "Découvre tes gestes. Chaque répétition propre te rend plus fort.",
+      "focus": "Apprendre les gestes",
+      "consigne": "Rythme tranquille. La qualité avant la vitesse."
     },
     {
       "numero": 2,
-      "focus": "Les deux pieds",
-      "consigne": "Fais deux fois plus de répétitions avec ton mauvais pied.",
       "chapitre": "La Sélection",
-      "histoire": "Seuls ceux qui sont réguliers passent ce chapitre. Zéro ballon perdu."
+      "histoire": "Seuls ceux qui sont réguliers passent ce chapitre.",
+      "focus": "Gagner en régularité",
+      "consigne": "Mêmes exercices, mais vise zéro ballon perdu et donne plus de travail à ton mauvais pied."
     },
     {
       "numero": 3,
-      "focus": "Accélérer",
-      "consigne": "Va plus vite sur les appuis et les passes.",
       "chapitre": "L'Accélération",
-      "histoire": "Plus vite, plus près, plus intense. C'est là que les cracks se détachent."
+      "histoire": "Plus vite, plus intense. C'est là que les cracks se détachent.",
+      "focus": "Accélérer",
+      "consigne": "Va plus vite sur chaque exercice et raccourcis un peu les pauses."
     },
     {
       "numero": 4,
-      "focus": "Enchaîner",
-      "consigne": "Moins de repos entre les exercices. Fais le test et compare avec la semaine 1.",
       "chapitre": "Le Duel Final",
-      "histoire": "Affronte ton rival : toi-même en semaine 1. Fais l'épreuve et bats ton score."
+      "histoire": "Affronte ton rival : toi-même au chapitre 1. Fais l'épreuve et bats ton score.",
+      "focus": "Enchaîner",
+      "consigne": "Enchaîne les exercices avec moins de repos, puis passe l'épreuve du rival."
     }
   ]
 }

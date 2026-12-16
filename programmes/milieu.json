@@ -1,13 +1,7 @@
 {
   "id": "milieu",
   "nom": "Milieu de terrain",
-  "description": "4 semaines, 3 séances de 20 minutes par semaine pour mieux toucher le ballon et tenir le rythme.",
-  "materiel": [
-    "1 ballon",
-    "1 mur",
-    "6 plots (ou bouteilles)",
-    "un chrono (téléphone)"
-  ],
+  "description": "Le cerveau et le moteur de l'équipe : vision, passe et endurance. 3 quêtes de 20 minutes par chapitre.",
   "stats": [
     {
       "id": "passe",
@@ -20,24 +14,24 @@
       "icone": "👁️"
     },
     {
-      "id": "conduite",
-      "nom": "Conduite",
-      "icone": "🌀"
-    },
-    {
       "id": "endurance",
       "nom": "Endurance",
       "icone": "🔋"
     },
     {
-      "id": "equilibre",
-      "nom": "Équilibre",
-      "icone": "🧘"
+      "id": "toucher",
+      "nom": "Toucher de balle",
+      "icone": "✨"
     },
     {
-      "id": "toucher",
-      "nom": "Toucher",
-      "icone": "✨"
+      "id": "physique",
+      "nom": "Physique",
+      "icone": "💪"
+    },
+    {
+      "id": "gainage",
+      "nom": "Gainage",
+      "icone": "🛡️"
     }
   ],
   "armes": [
@@ -61,138 +55,152 @@
     }
   ],
   "test": {
-    "nom": "Slalom chronométré",
-    "description": "6 plots en ligne espacés de 1,5 m. Slalom aller-retour balle au pied, chronométré. Le plus rapide est le meilleur.",
-    "unite": "secondes",
-    "meilleur": "bas"
+    "nom": "Jonglage record",
+    "description": "Jongler le plus longtemps possible avec les pieds (cuisses autorisées). 3 essais, garder le meilleur.",
+    "unite": "jongles",
+    "meilleur": "haut"
   },
   "conseils": [
-    "Échauffe-toi 3 minutes avant chaque séance.",
     "Avant chaque contrôle, jette un coup d'œil par-dessus ton épaule : c'est le réflexe des bons milieux.",
-    "Touche le ballon avec les deux pieds.",
-    "Laisse au moins un jour de repos entre deux séances."
+    "Échauffe-toi 3 minutes avant chaque séance : petites foulées, montées de genoux, rotations des bras.",
+    "Pas de mur ou de partenaire ? L'appli adapte les exercices au matériel que tu as coché.",
+    "Pour le renforcement, la bonne technique compte plus que le nombre : arrête la série si le geste devient moins propre.",
+    "Laisse au moins un jour de repos entre deux séances, et dors bien : c'est là que le corps progresse."
   ],
   "seances": [
     {
       "id": "A",
-      "titre": "Passes et contrôles",
-      "objectif": "Toucher juste et vite",
-      "exercices": [
-        {
-          "nom": "Passes deux touches",
-          "dosage": "2 × 1 min",
-          "description": "Contrôle puis passe contre le mur, en alternant les pieds."
-        },
-        {
-          "nom": "Passes en une touche",
-          "dosage": "2 × 30 s",
-          "description": "Renvoyer directement sans contrôler, à 3 m du mur."
-        },
-        {
-          "nom": "Contrôle orienté et prise d'info",
-          "dosage": "2 × 10 par côté",
-          "description": "Regarder par-dessus l'épaule avant que le ballon arrive, puis contrôler en orientant vers un plot."
-        },
-        {
-          "nom": "Passes longues",
-          "dosage": "10 passes",
-          "description": "Viser un plot à 20 m, avec les deux pieds."
-        }
-      ],
       "quete": "La Toile",
+      "titre": "Passe, vision et endurance",
+      "objectif": "Toucher juste, voir avant les autres, tenir le rythme",
       "stats": {
-        "passe": 3,
-        "vision": 3
-      }
+        "passe": 2,
+        "vision": 2,
+        "endurance": 2
+      },
+      "exercices": [
+        [
+          "passes-mur",
+          "passes-partenaire",
+          "jongle-controle"
+        ],
+        [
+          "une-touche-mur",
+          "une-touche-partenaire",
+          "jongle-surfaces"
+        ],
+        [
+          "controle-mur",
+          "controle-partenaire",
+          "autopasse-controle"
+        ],
+        [
+          "passes-longues-partenaire",
+          "passes-longues",
+          "conduite-8"
+        ],
+        [
+          "fractionne",
+          "fractionne-place"
+        ]
+      ]
     },
     {
       "id": "B",
-      "titre": "Conduite et endurance",
-      "objectif": "Garder le ballon en mouvement",
-      "exercices": [
-        {
-          "nom": "Slalom",
-          "dosage": "6 passages",
-          "description": "Slalom entre 6 plots, intérieur et extérieur du pied, le plus près possible des plots."
-        },
-        {
-          "nom": "Changements de rythme",
-          "dosage": "6 × 20 m",
-          "description": "Conduite lente, puis accélération sur 5 m, puis de nouveau lente."
-        },
-        {
-          "nom": "Fractionné court",
-          "dosage": "2 × 6 (15 s / 15 s)",
-          "description": "15 s de course rapide, 15 s de marche. 2 minutes de repos entre les deux séries."
-        }
-      ],
-      "quete": "Le Moteur",
+      "quete": "La Maîtrise",
+      "titre": "Jonglage et maîtrise de balle",
+      "objectif": "Le ballon devient une partie de ton corps",
       "stats": {
-        "conduite": 3,
-        "endurance": 3
-      }
+        "toucher": 6
+      },
+      "exercices": [
+        [
+          "jongle-record"
+        ],
+        [
+          "bm-toe-taps"
+        ],
+        [
+          "bm-interieurs"
+        ],
+        [
+          "bm-semelle"
+        ],
+        [
+          "bm-tirage-v"
+        ],
+        [
+          "bm-croqueta"
+        ],
+        [
+          "slalom",
+          "conduite-8"
+        ]
+      ]
     },
     {
       "id": "C",
-      "titre": "Gainage et jonglage",
-      "objectif": "Équilibre et toucher de balle",
-      "exercices": [
-        {
-          "nom": "Planche",
-          "dosage": "3 × 20 à 30 s",
-          "description": "Sur les avant-bras, le corps bien droit."
-        },
-        {
-          "nom": "Gainage latéral",
-          "dosage": "2 × 20 s par côté",
-          "description": "Sur un avant-bras, les hanches levées."
-        },
-        {
-          "nom": "Jonglage",
-          "dosage": "5 min",
-          "description": "Pied droit, pied gauche, puis alterner. Note ton record."
-        },
-        {
-          "nom": "Mobilité",
-          "dosage": "5 min",
-          "description": "Fentes, rotations de hanches, étirements."
-        }
-      ],
-      "quete": "Le Toucher de Soie",
+      "quete": "Le Corps d'Acier",
+      "titre": "Renforcement au poids du corps",
+      "objectif": "Un corps solide pour gagner les duels et éviter les blessures",
       "stats": {
-        "equilibre": 3,
-        "toucher": 3
-      }
+        "physique": 3,
+        "gainage": 3
+      },
+      "exercices": [
+        [
+          "squats"
+        ],
+        [
+          "fentes"
+        ],
+        [
+          "pompes"
+        ],
+        [
+          "planche"
+        ],
+        [
+          "superman",
+          "pont-fessier"
+        ],
+        [
+          "sauts-squat"
+        ],
+        [
+          "mobilite"
+        ]
+      ]
     }
   ],
   "semaines": [
     {
       "numero": 1,
-      "focus": "Apprendre les gestes",
-      "consigne": "Qualité de passe avant tout.",
       "chapitre": "L'Éveil",
-      "histoire": "Découvre tes gestes. Chaque répétition propre te rend plus fort."
+      "histoire": "Découvre tes gestes. Chaque répétition propre te rend plus fort.",
+      "focus": "Apprendre les gestes",
+      "consigne": "Rythme tranquille. La qualité avant la vitesse."
     },
     {
       "numero": 2,
-      "focus": "Prise d'info",
-      "consigne": "Regarde par-dessus l'épaule à chaque contrôle, sans exception.",
       "chapitre": "La Sélection",
-      "histoire": "Seuls ceux qui sont réguliers passent ce chapitre. Zéro ballon perdu."
+      "histoire": "Seuls ceux qui sont réguliers passent ce chapitre.",
+      "focus": "Gagner en régularité",
+      "consigne": "Mêmes exercices, mais vise zéro ballon perdu et donne plus de travail à ton mauvais pied."
     },
     {
       "numero": 3,
-      "focus": "Accélérer",
-      "consigne": "Rapproche-toi du mur et passe plus vite.",
       "chapitre": "L'Accélération",
-      "histoire": "Plus vite, plus près, plus intense. C'est là que les cracks se détachent."
+      "histoire": "Plus vite, plus intense. C'est là que les cracks se détachent.",
+      "focus": "Accélérer",
+      "consigne": "Va plus vite sur chaque exercice et raccourcis un peu les pauses."
     },
     {
       "numero": 4,
-      "focus": "Enchaîner",
-      "consigne": "Moins de repos entre les exercices. Fais le test et compare avec la semaine 1.",
       "chapitre": "Le Duel Final",
-      "histoire": "Affronte ton rival : toi-même en semaine 1. Fais l'épreuve et bats ton score."
+      "histoire": "Affronte ton rival : toi-même au chapitre 1. Fais l'épreuve et bats ton score.",
+      "focus": "Enchaîner",
+      "consigne": "Enchaîne les exercices avec moins de repos, puis passe l'épreuve du rival."
     }
   ]
 }

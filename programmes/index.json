@@ -1,17 +1,96 @@
 {
   "postes": [
-    { "id": "gardien",   "nom": "Gardien",   "icone": "🧤", "fichier": "gardien.json" },
-    { "id": "defenseur", "nom": "Défenseur", "icone": "🛡️", "fichier": "defenseur.json" },
-    { "id": "milieu",    "nom": "Milieu",    "icone": "🎯", "fichier": "milieu.json" },
-    { "id": "attaquant", "nom": "Attaquant", "icone": "⚡", "fichier": "attaquant.json" }
+    {
+      "id": "gardien",
+      "nom": "Gardien",
+      "icone": "🧤",
+      "fichier": "gardien.json"
+    },
+    {
+      "id": "defenseur",
+      "nom": "Défenseur",
+      "icone": "🛡️",
+      "fichier": "defenseur.json"
+    },
+    {
+      "id": "milieu",
+      "nom": "Milieu",
+      "icone": "🎯",
+      "fichier": "milieu.json"
+    },
+    {
+      "id": "attaquant",
+      "nom": "Attaquant",
+      "icone": "⚡",
+      "fichier": "attaquant.json"
+    }
   ],
+  "materiel": [
+    {
+      "id": "mur",
+      "nom": "Un mur",
+      "icone": "🧱",
+      "description": "pour faire rebondir le ballon"
+    },
+    {
+      "id": "partenaire",
+      "nom": "Un partenaire",
+      "icone": "🤝",
+      "description": "parent, frère, sœur, copain"
+    },
+    {
+      "id": "espace",
+      "nom": "De la place pour courir",
+      "icone": "🏃",
+      "description": "jardin, parc, cour, city stade"
+    },
+    {
+      "id": "herbe",
+      "nom": "De l'herbe",
+      "icone": "🌿",
+      "description": "pour plonger sans se faire mal"
+    },
+    {
+      "id": "but",
+      "nom": "Un but",
+      "icone": "🥅",
+      "description": "même un petit but de jardin"
+    },
+    {
+      "id": "tennis",
+      "nom": "Une balle de tennis",
+      "icone": "🎾",
+      "description": ""
+    }
+  ],
+  "exercices": "exercices.json",
   "funfacts": "funfacts.json",
   "rangs": [
-    { "nom": "Recrue",    "xp": 0,    "icone": "🌱" },
-    { "nom": "Espoir",    "xp": 300,  "icone": "🔥" },
-    { "nom": "Titulaire", "xp": 800,  "icone": "⭐" },
-    { "nom": "Crack",     "xp": 1500, "icone": "💎" },
-    { "nom": "Légende",   "xp": 2200, "icone": "👑" }
+    {
+      "nom": "Recrue",
+      "xp": 0,
+      "icone": "🌱"
+    },
+    {
+      "nom": "Espoir",
+      "xp": 300,
+      "icone": "🔥"
+    },
+    {
+      "nom": "Titulaire",
+      "xp": 800,
+      "icone": "⭐"
+    },
+    {
+      "nom": "Crack",
+      "xp": 1500,
+      "icone": "💎"
+    },
+    {
+      "nom": "Légende",
+      "xp": 2200,
+      "icone": "👑"
+    }
   ],
   "xp": {
     "quete": 100,

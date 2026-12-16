@@ -13,6 +13,7 @@
 
   let config = null;    // programmes/index.json
   let funfacts = [];    // programmes/funfacts.json
+  let bibliotheque = {}; // programmes/exercices.json
   let programme = null; // programme du poste choisi
   let chapitreActif = 1;
   let decalageFait = 0; // pour le bouton « un autre fun fact »
@@ -230,7 +231,7 @@
       placeholder: "Ton prénom ou ton surnom", value: etat.profil ? etat.profil.prenom : ""
     });
 
-    const valider = el("button", { class: "btn large", disabled: !posteChoisi }, "Suivant : choisir mon arme");
+    const valider = el("button", { class: "btn large", disabled: !posteChoisi }, "Suivant : mon matériel");
 
     const grille = el("div", { class: "grille" },
       config.postes.map(p => {
@@ -252,17 +253,18 @@
       etat.profil = {
         prenom: champ.value.trim(),
         poste: posteChoisi,
-        arme: ancienPoste === posteChoisi ? etat.profil.arme : null
+        arme: ancienPoste === posteChoisi ? etat.profil.arme : null,
+        materiel: etat.profil ? etat.profil.materiel : undefined
       };
       sauver();
       await chargerProgramme();
-      ecranArme();
+      ecranMateriel(true);
     });
 
     app.replaceChildren(
       el("p", { class: "small muted", style: "letter-spacing:.15em;text-transform:uppercase;margin:0" }, "Le programme commence"),
       el("h2", {}, "Seul le meilleur deviendra un crack."),
-      el("p", { class: "muted" }, "Des quêtes, de l'XP, des rangs. Ton seul rival, c'est toi d'hier. Chaque séance te rend plus fort."),
+      el("p", { class: "muted" }, "Gardien, défenseur, milieu ou attaquant : chaque joueur de l'équipe a ses quêtes. De l'XP, des rangs, et un seul rival : toi d'hier."),
       el("label", { for: "prenom" }, "Ton nom de joueur"),
       champ,
       el("label", {}, "Ton poste"),
@@ -304,9 +306,60 @@
       el("p", { class: "muted" }, "Chaque crack a une arme qui le rend unique. Choisis la tienne : les quêtes qui la renforcent rapportent plus d'XP."),
       liste,
       valider,
-      el("button", { class: "btn secondaire large", onclick: ecranProfil }, "Retour")
+      el("button", { class: "btn secondaire large", onclick: () => ecranMateriel(true) }, "Retour")
     );
     window.scrollTo(0, 0);
+  }
+
+  // Écran du matériel disponible. enchainer = true pendant la création du joueur.
+  function ecranMateriel(enchainer) {
+    btnProfil.hidden = true;
+    const dispo = new Set(etat.profil.materiel || []);
+
+    const grille = el("div", { class: "grille" },
+      el("div", { class: "choix actif" }, el("span", { class: "ico" }, "⚽"), "Un ballon", el("small", {}, "indispensable")),
+      config.materiel.map(m => {
+        const b = el("button", {
+          class: "choix" + (dispo.has(m.id) ? " actif" : ""), type: "button", "aria-pressed": String(dispo.has(m.id)),
+          onclick: () => {
+            if (dispo.has(m.id)) dispo.delete(m.id); else dispo.add(m.id);
+            b.classList.toggle("actif", dispo.has(m.id));
+            b.setAttribute("aria-pressed", String(dispo.has(m.id)));
+          }
+        }, el("span", { class: "ico" }, m.icone), m.nom, m.description ? el("small", {}, m.description) : null);
+        return b;
+      })
+    );
+
+    const valider = el("button", {
+      class: "btn large",
+      onclick: () => {
+        etat.profil.materiel = [...dispo];
+        sauver();
+        if (enchainer) ecranArme(); else demarrer();
+      }
+    }, enchainer ? "Suivant : choisir mon arme" : "Mettre à jour mes quêtes");
+
+    app.replaceChildren(
+      el("h2", {}, "Ton terrain d'entraînement"),
+      el("p", { class: "muted" }, "Coche ce que tu as sous la main. Tes quêtes s'adaptent : pas de mur ou personne pour t'aider ? Tu auras d'autres exercices, tout aussi efficaces. Pour les plots, des bouteilles ou des chaussures suffisent."),
+      grille,
+      valider,
+      enchainer ? el("button", { class: "btn secondaire large", onclick: ecranProfil }, "Retour") : null
+    );
+    window.scrollTo(0, 0);
+  }
+
+  // Choisit, pour chaque emplacement de la séance, la première variante faisable avec le matériel du joueur.
+  function exercicesDe(seance) {
+    const dispo = new Set(etat.profil.materiel || []);
+    const resultat = [], deja = new Set();
+    for (const emplacement of seance.exercices) {
+      const ids = Array.isArray(emplacement) ? emplacement : [emplacement];
+      const i = ids.findIndex(id => bibliotheque[id] && !deja.has(id) && bibliotheque[id].requis.every(r => dispo.has(r)));
+      if (i >= 0) { deja.add(ids[i]); resultat.push({ ...bibliotheque[ids[i]], adapte: i > 0 }); }
+    }
+    return resultat;
   }
 
   // ---------- Écran principal ----------
@@ -446,9 +499,10 @@
           })
         ),
         el("p", { class: "small muted", style: "margin:6px 0" }, `Objectif : ${s.objectif}`),
-        s.exercices.map(x => el("div", { class: "exercice" },
+        exercicesDe(s).map(x => el("div", { class: "exercice" },
           el("div", { class: "tete" }, el("span", {}, x.nom), el("span", { class: "dosage" }, x.dosage)),
-          el("p", {}, x.description)
+          el("p", {}, x.description),
+          x.adapte ? el("span", { class: "puce", style: "display:inline-block;margin-top:6px" }, "🔁 Adapté à ton matériel") : null
         )),
         el("div", { style: "margin-top:12px" }, action)
       );
@@ -513,6 +567,19 @@
     );
   }
 
+  function blocMateriel() {
+    const dispo = new Set(etat.profil.materiel || []);
+    const liste = config.materiel.filter(m => dispo.has(m.id));
+    return el("section", { class: "carte" },
+      el("h3", {}, "🎒 Ton terrain"),
+      el("div", { class: "puces" },
+        el("span", { class: "puce" }, "⚽ Ballon"),
+        liste.map(m => el("span", { class: "puce" }, `${m.icone} ${m.nom}`))
+      ),
+      el("button", { class: "link", onclick: () => ecranMateriel(false) }, "Modifier mon matériel")
+    );
+  }
+
   function blocSucces(xp) {
     const liste = listeSucces(xp);
     const nb = liste.filter(b => b.ok).length;
@@ -527,9 +594,8 @@
   function blocInfos() {
     return el("section", { class: "carte" },
       el("details", { class: "infos" },
-        el("summary", {}, "🎒 Matériel et conseils"),
-        el("ul", { class: "conseils" }, programme.materiel.map(m => el("li", {}, m))),
-        el("ul", { class: "conseils", style: "margin-top:10px" }, programme.conseils.map(c => el("li", {}, c)))
+        el("summary", {}, "💡 Conseils du coach"),
+        el("ul", { class: "conseils" }, programme.conseils.map(c => el("li", {}, c)))
       )
     );
   }
@@ -545,6 +611,7 @@
       ...blocChapitres(),
       blocEpreuve(),
       blocSucces(xp),
+      blocMateriel(),
       blocInfos()
     );
   }
@@ -563,6 +630,7 @@
         if (config.funfacts) {
           try { funfacts = (await lireJson("programmes/" + config.funfacts)).funfacts; } catch (e) { funfacts = []; }
         }
+        bibliotheque = (await lireJson("programmes/" + config.exercices)).exercices;
       }
 
       if (!etat.profil || !config.postes.some(p => p.id === etat.profil.poste)) {
@@ -571,6 +639,7 @@
       }
 
       await chargerProgramme();
+      if (!Array.isArray(etat.profil.materiel)) { ecranMateriel(!arme()); return; }
       if (!arme()) { ecranArme(); return; }
 
       // Les succès déjà acquis (ancienne version) ne déclenchent pas de notification.

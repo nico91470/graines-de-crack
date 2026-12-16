@@ -1,14 +1,7 @@
 {
   "id": "gardien",
   "nom": "Gardien de but",
-  "description": "4 semaines, 3 séances de 20 minutes par semaine. Tout se fait seul avec un ballon, un mur et quelques plots.",
-  "materiel": [
-    "1 ballon",
-    "1 mur",
-    "4 à 6 plots (ou bouteilles)",
-    "1 balle de tennis",
-    "un coin d'herbe pour plonger"
-  ],
+  "description": "Des mains de fer, des réflexes d'éclair et un corps solide. 3 quêtes de 20 minutes par chapitre.",
   "stats": [
     {
       "id": "mains",
@@ -31,9 +24,9 @@
       "icone": "🚀"
     },
     {
-      "id": "gainage",
-      "nom": "Gainage",
-      "icone": "🛡️"
+      "id": "physique",
+      "nom": "Physique",
+      "icone": "💪"
     },
     {
       "id": "pied",
@@ -62,148 +55,147 @@
     }
   ],
   "test": {
-    "nom": "Captes au mur en 30 secondes",
-    "description": "À 2 m du mur, lancer et capter à deux mains le plus de fois possible en 30 s. Un ballon qui tombe ne compte pas.",
+    "nom": "Captes en hauteur en 30 secondes",
+    "description": "Lancer le ballon au-dessus de la tête et le capter à deux mains, le plus de fois possible en 30 s. Un ballon qui tombe ne compte pas.",
     "unite": "captes",
     "meilleur": "haut"
   },
   "conseils": [
+    "Mains en W derrière le ballon, toujours.",
+    "Plonge toujours sur le côté du corps, jamais sur le ventre ou le coude.",
     "Échauffe-toi 3 minutes avant chaque séance : petites foulées, montées de genoux, rotations des bras.",
-    "La qualité avant la vitesse : un geste propre lentement vaut mieux qu'un geste raté vite.",
-    "Fais le test une fois par semaine, toujours dans les mêmes conditions.",
-    "Laisse au moins un jour de repos entre deux séances."
+    "Pas de mur ou de partenaire ? L'appli adapte les exercices au matériel que tu as coché.",
+    "Pour le renforcement, la bonne technique compte plus que le nombre : arrête la série si le geste devient moins propre.",
+    "Laisse au moins un jour de repos entre deux séances, et dors bien : c'est là que le corps progresse."
   ],
   "seances": [
     {
       "id": "A",
+      "quete": "Les Mains de Fer",
       "titre": "Mains et réflexes",
       "objectif": "Des mains sûres et rapides",
-      "exercices": [
-        {
-          "nom": "Captes au mur",
-          "dosage": "3 × 1 min",
-          "description": "À 2-3 m du mur, lancer et capter à deux mains, les mains en forme de W derrière le ballon. Alterner hauteur de poitrine et au-dessus de la tête."
-        },
-        {
-          "nom": "Ballons au sol",
-          "dosage": "3 × 10",
-          "description": "Faire rouler le ballon contre le mur, se baisser jambes fléchies et récupérer à deux mains, le corps derrière le ballon."
-        },
-        {
-          "nom": "Retournement",
-          "dosage": "3 × 8",
-          "description": "Dos au mur à 3 m, lancer le ballon en arrière contre le mur, se retourner vite et capter."
-        },
-        {
-          "nom": "Balle de tennis",
-          "dosage": "2 × 1 min",
-          "description": "Lancer la balle de tennis contre le mur et la rattraper d'une main, en alternant main droite et main gauche."
-        }
-      ],
-      "quete": "Les Mains de Fer",
       "stats": {
         "mains": 3,
         "reflexes": 3
-      }
+      },
+      "exercices": [
+        [
+          "captes-mur",
+          "captes-partenaire",
+          "captes-auto"
+        ],
+        [
+          "sol-mur",
+          "sol-partenaire",
+          "sol-auto"
+        ],
+        [
+          "retournement-mur",
+          "retournement-partenaire",
+          "mains-croisees"
+        ],
+        [
+          "tennis-mur",
+          "tennis-partenaire",
+          "tennis-seul",
+          "lache-rattrape"
+        ]
+      ]
     },
     {
       "id": "B",
+      "quete": "L'Éclair du But",
       "titre": "Appuis et explosivité",
       "objectif": "Être rapide sur ses jambes",
-      "exercices": [
-        {
-          "nom": "Pas chassés",
-          "dosage": "4 allers-retours",
-          "description": "Entre deux plots espacés de 4 m, en pas chassés, sans croiser les pieds, le buste face au jeu."
-        },
-        {
-          "nom": "Sauts latéraux",
-          "dosage": "3 × 10",
-          "description": "Sauter de côté par-dessus un obstacle bas (plot couché, sac), atterrir sur l'avant des pieds et repartir aussitôt."
-        },
-        {
-          "nom": "Départs en sprint",
-          "dosage": "6 départs",
-          "description": "En position de gardien (jambes fléchies, mains devant), sprinter 5 m au signal. Récupérer 30 s entre chaque."
-        },
-        {
-          "nom": "Plongeons sur l'herbe",
-          "dosage": "2 × 5 de chaque côté",
-          "description": "À genoux puis accroupi, plonger sur le côté avec un ballon posé au sol. Tomber sur le côté du corps, jamais sur le ventre ou le coude."
-        }
-      ],
-      "quete": "L'Éclair du But",
       "stats": {
         "appuis": 3,
         "detente": 3
-      }
+      },
+      "exercices": [
+        [
+          "pas-chasses"
+        ],
+        [
+          "appuis-carre"
+        ],
+        [
+          "sauts-lateraux"
+        ],
+        [
+          "sprints-courts"
+        ],
+        [
+          "plongeons",
+          "extensions"
+        ]
+      ]
     },
     {
       "id": "C",
-      "titre": "Gainage, souplesse et jeu au pied",
-      "objectif": "Un corps solide et un bon pied",
-      "exercices": [
-        {
-          "nom": "Planche",
-          "dosage": "3 × 20 à 30 s",
-          "description": "Sur les avant-bras, le corps bien droit de la tête aux talons, sans creuser le dos."
-        },
-        {
-          "nom": "Gainage latéral",
-          "dosage": "2 × 20 s par côté",
-          "description": "Sur un avant-bras, le corps aligné, les hanches levées."
-        },
-        {
-          "nom": "Passes au mur",
-          "dosage": "2 × 20 par pied",
-          "description": "Passes à l'intérieur du pied contre le mur, contrôle puis passe. Les deux pieds."
-        },
-        {
-          "nom": "Relances à la main",
-          "dosage": "10 relances",
-          "description": "Viser un plot à 10-15 m en relance à la main, roulée puis lancée par-dessus l'épaule."
-        },
-        {
-          "nom": "Mobilité des hanches",
-          "dosage": "5 min",
-          "description": "Fentes avant lentes, ouvertures de hanches, étirements des fessiers et des adducteurs."
-        }
-      ],
       "quete": "Le Dernier Rempart",
+      "titre": "Physique et jeu au pied",
+      "objectif": "Un corps solide et un bon pied",
       "stats": {
-        "gainage": 3,
+        "physique": 3,
         "pied": 3
-      }
+      },
+      "exercices": [
+        [
+          "planche"
+        ],
+        [
+          "gainage-lateral"
+        ],
+        [
+          "squats"
+        ],
+        [
+          "pompes"
+        ],
+        [
+          "passes-mur",
+          "passes-partenaire",
+          "jongle-controle"
+        ],
+        [
+          "relances-main",
+          "relances-partenaire",
+          "lancers-precis"
+        ],
+        [
+          "mobilite"
+        ]
+      ]
     }
   ],
   "semaines": [
     {
       "numero": 1,
-      "focus": "Apprendre les gestes",
-      "consigne": "Rythme tranquille. Concentre-toi sur la position des mains et des pieds.",
       "chapitre": "L'Éveil",
-      "histoire": "Découvre tes gestes. Chaque répétition propre te rend plus fort."
+      "histoire": "Découvre tes gestes. Chaque répétition propre te rend plus fort.",
+      "focus": "Apprendre les gestes",
+      "consigne": "Rythme tranquille. La qualité avant la vitesse."
     },
     {
       "numero": 2,
-      "focus": "Gagner en régularité",
-      "consigne": "Mêmes exercices, mais essaie de ne plus faire tomber le ballon.",
       "chapitre": "La Sélection",
-      "histoire": "Seuls ceux qui sont réguliers passent ce chapitre. Zéro ballon perdu."
+      "histoire": "Seuls ceux qui sont réguliers passent ce chapitre.",
+      "focus": "Gagner en régularité",
+      "consigne": "Mêmes exercices, mais vise zéro ballon perdu et donne plus de travail à ton mauvais pied."
     },
     {
       "numero": 3,
-      "focus": "Accélérer",
-      "consigne": "Rapproche-toi du mur d'un pas et va plus vite sur les appuis.",
       "chapitre": "L'Accélération",
-      "histoire": "Plus vite, plus près, plus intense. C'est là que les cracks se détachent."
+      "histoire": "Plus vite, plus intense. C'est là que les cracks se détachent.",
+      "focus": "Accélérer",
+      "consigne": "Va plus vite sur chaque exercice et raccourcis un peu les pauses."
     },
     {
       "numero": 4,
-      "focus": "Enchaîner",
-      "consigne": "Enchaîne les exercices avec moins de repos. Fais le test et compare avec la semaine 1.",
       "chapitre": "Le Duel Final",
-      "histoire": "Affronte ton rival : toi-même en semaine 1. Fais l'épreuve et bats ton score."
+      "histoire": "Affronte ton rival : toi-même au chapitre 1. Fais l'épreuve et bats ton score.",
+      "focus": "Enchaîner",
+      "consigne": "Enchaîne les exercices avec moins de repos, puis passe l'épreuve du rival."
     }
   ]
 }

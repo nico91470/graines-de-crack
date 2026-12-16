@@ -4,8 +4,10 @@ Petite application web pour téléphone : des programmes de travail individuel p
 
 ## Fonctionnement (esprit RPG)
 
-- Le joueur crée son personnage : nom, poste, puis une **arme** signature, qui donne un bonus d'XP sur les quêtes qui la renforcent.
+- Le joueur crée son personnage : nom, poste, **matériel disponible** (mur, partenaire, place pour courir, herbe, but, balle de tennis), puis une **arme** signature, qui donne un bonus d'XP sur les quêtes qui la renforcent.
 - Le programme se joue en **4 chapitres** (1 par semaine), chacun avec **3 quêtes** (les séances A, B, C).
+- Joueurs de champ : la quête A est propre au poste, la B (jonglage et maîtrise de balle) et la C (renforcement au poids du corps) sont communes à toute l'équipe. Le gardien a ses trois quêtes à lui.
+- Les exercices s'adaptent au matériel : sans mur ni partenaire, l'appli choisit une variante faisable seul.
 - Chaque quête rapporte de l'**XP** et des points de **stats** (Réflexes, Détente…). L'XP fait monter de **rang** : Recrue, Espoir, Titulaire, Crack, Légende.
 - **L'épreuve du rival** : un test chiffré à refaire chaque semaine. Le rival, c'est soi-même au départ.
 - Des **succès** à débloquer et un **fun fact** foot du jour, avec un axe de progression concret.
@@ -23,6 +25,7 @@ programmes/
   defenseur.json
   milieu.json
   attaquant.json
+  exercices.json      bibliothèque de tous les exercices (avec le matériel requis)
   funfacts.json       fun facts du jour (par poste ou "tous")
 ```
 
@@ -37,12 +40,12 @@ Structure d'un programme :
 
 | Champ | Contenu |
 |---|---|
-| `description`, `materiel`, `conseils` | textes affichés au joueur |
+| `description`, `conseils` | textes affichés au joueur |
 | `test` | `nom`, `description`, `unite`, `meilleur` (`"haut"` ou `"bas"` selon que le meilleur résultat est le plus grand ou le plus petit) |
-| `seances` | liste des séances (`id`, `titre`, `objectif`, `exercices` : `nom`, `dosage`, `description`) |
+| `seances` | liste des séances (`id`, `titre`, `objectif`) |
 | `stats` | statistiques du poste (`id`, `nom`, `icone`) |
 | `armes` | armes au choix (`id`, `nom`, `description`, `stat` qui reçoit le bonus) |
-| `seances` | `quete` (nom de la quête) et `stats` (points gagnés par stat), en plus des champs ci-dessus |
+| `seances` | `quete` (nom de la quête), `stats` (points gagnés par stat) et `exercices` : une liste d'emplacements, chacun étant une liste d'identifiants de `exercices.json` par ordre de préférence. L'appli prend le premier faisable avec le matériel du joueur, donc la dernière variante doit toujours être faisable sans matériel. |
 | `semaines` | `numero`, `chapitre`, `histoire`, `focus`, `consigne`, avec la même liste de quêtes chaque semaine |
 
 Les rangs et les gains d'XP se règlent dans `programmes/index.json`. L'XP n'est pas stockée : elle est recalculée à partir des quêtes et des épreuves, donc modifier ces valeurs met à jour tous les joueurs.
