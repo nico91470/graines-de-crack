@@ -4,5 +4,20 @@
     { "id": "defenseur", "nom": "Défenseur", "icone": "🛡️", "fichier": "defenseur.json" },
     { "id": "milieu",    "nom": "Milieu",    "icone": "🎯", "fichier": "milieu.json" },
     { "id": "attaquant", "nom": "Attaquant", "icone": "⚡", "fichier": "attaquant.json" }
-  ]
+  ],
+  "funfacts": "funfacts.json",
+  "rangs": [
+    { "nom": "Recrue",    "xp": 0,    "icone": "🌱" },
+    { "nom": "Espoir",    "xp": 300,  "icone": "🔥" },
+    { "nom": "Titulaire", "xp": 800,  "icone": "⭐" },
+    { "nom": "Crack",     "xp": 1500, "icone": "💎" },
+    { "nom": "Légende",   "xp": 2200, "icone": "👑" }
+  ],
+  "xp": {
+    "quete": 100,
+    "bonusArme": 25,
+    "chapitre": 150,
+    "epreuve": 50,
+    "record": 100
+  }
 }

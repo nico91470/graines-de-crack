@@ -2,11 +2,13 @@
 
 Petite application web pour téléphone : des programmes de travail individuel pour jeunes footballeurs, à faire seul en dehors des entraînements du club.
 
-## Fonctionnement
+## Fonctionnement (esprit RPG)
 
-- Le joueur choisit son poste (et éventuellement son prénom).
-- Il suit un programme de 4 semaines, avec 3 séances par semaine (A, B, C) et une consigne de progression chaque semaine.
-- Il coche les séances faites et note chaque semaine son résultat à un test chiffré pour suivre ses progrès.
+- Le joueur crée son personnage : nom, poste, puis une **arme** signature, qui donne un bonus d'XP sur les quêtes qui la renforcent.
+- Le programme se joue en **4 chapitres** (1 par semaine), chacun avec **3 quêtes** (les séances A, B, C).
+- Chaque quête rapporte de l'**XP** et des points de **stats** (Réflexes, Détente…). L'XP fait monter de **rang** : Recrue, Espoir, Titulaire, Crack, Légende.
+- **L'épreuve du rival** : un test chiffré à refaire chaque semaine. Le rival, c'est soi-même au départ.
+- Des **succès** à débloquer et un **fun fact** foot du jour, avec un axe de progression concret.
 - **Aucune donnée ne quitte le téléphone** : la progression est enregistrée dans le stockage local du navigateur (`localStorage`). Aucun compte, aucun serveur, aucune donnée personnelle dans ce dépôt.
 
 ## Organisation
@@ -21,6 +23,7 @@ programmes/
   defenseur.json
   milieu.json
   attaquant.json
+  funfacts.json       fun facts du jour (par poste ou "tous")
 ```
 
 ## Ajouter ou modifier un programme
@@ -37,7 +40,12 @@ Structure d'un programme :
 | `description`, `materiel`, `conseils` | textes affichés au joueur |
 | `test` | `nom`, `description`, `unite`, `meilleur` (`"haut"` ou `"bas"` selon que le meilleur résultat est le plus grand ou le plus petit) |
 | `seances` | liste des séances (`id`, `titre`, `objectif`, `exercices` : `nom`, `dosage`, `description`) |
-| `semaines` | `numero`, `focus`, `consigne`, avec la même liste de séances chaque semaine |
+| `stats` | statistiques du poste (`id`, `nom`, `icone`) |
+| `armes` | armes au choix (`id`, `nom`, `description`, `stat` qui reçoit le bonus) |
+| `seances` | `quete` (nom de la quête) et `stats` (points gagnés par stat), en plus des champs ci-dessus |
+| `semaines` | `numero`, `chapitre`, `histoire`, `focus`, `consigne`, avec la même liste de quêtes chaque semaine |
+
+Les rangs et les gains d'XP se règlent dans `programmes/index.json`. L'XP n'est pas stockée : elle est recalculée à partir des quêtes et des épreuves, donc modifier ces valeurs met à jour tous les joueurs.
 
 Les séances déjà cochées sont mémorisées sous la forme `semaine-idSeance` (par exemple `2-B`). Si vous renommez l'`id` d'une séance, les cases déjà cochées pour cette séance seront perdues.
 

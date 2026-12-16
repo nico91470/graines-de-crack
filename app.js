@@ -1,5 +1,5 @@
-// Graines de Crack — programmes de travail individuel.
-// Les programmes viennent des fichiers programmes/*.json.
+// Graines de Crack — deviens le meilleur à ton poste, quête après quête.
+// Le contenu (postes, quêtes, rangs, fun facts) vient des fichiers programmes/*.json.
 // La progression du joueur est enregistrée uniquement sur l'appareil (localStorage).
 
 (function () {
@@ -9,15 +9,18 @@
   const app = document.getElementById("app");
   const btnProfil = document.getElementById("btn-profil");
   const btnReset = document.getElementById("btn-reset");
+  const zoneToasts = document.getElementById("toasts");
 
-  let postes = [];      // contenu de programmes/index.json
+  let config = null;    // programmes/index.json
+  let funfacts = [];    // programmes/funfacts.json
   let programme = null; // programme du poste choisi
-  let semaineActive = 1;
+  let chapitreActif = 1;
+  let decalageFait = 0; // pour le bouton « un autre fun fact »
 
   // ---------- Stockage local ----------
 
   function etatVide() {
-    return { profil: null, fait: {}, tests: {} };
+    return { profil: null, fait: {}, tests: {}, vus: {} };
   }
 
   function charger() {
@@ -34,7 +37,7 @@
     try {
       localStorage.setItem(CLE, JSON.stringify(etat));
     } catch (e) {
-      alerte("Impossible d'enregistrer sur ce téléphone (navigation privée ?).");
+      toast("Impossible d'enregistrer sur ce téléphone (navigation privée ?)");
     }
   }
 
@@ -57,17 +60,11 @@
     return n;
   }
 
-  function aujourdhui() {
-    return new Date().toISOString().slice(0, 10);
-  }
+  const aujourdhui = () => new Date().toISOString().slice(0, 10);
 
   function dateCourte(iso) {
     const [a, m, j] = iso.split("-");
     return `${j}/${m}/${a.slice(2)}`;
-  }
-
-  function alerte(msg) {
-    app.prepend(el("div", { class: "carte consigne" }, msg));
   }
 
   async function lireJson(chemin) {
@@ -76,7 +73,153 @@
     return r.json();
   }
 
-  // ---------- Écran : profil ----------
+  function toast(texte, or) {
+    const t = el("div", { class: "toast" + (or ? " or" : "") }, texte);
+    zoneToasts.append(t);
+    setTimeout(() => t.remove(), 3300);
+  }
+
+  function celebrer(sur, ico, nom) {
+    const fenetre = el("div", { class: "levelup", onclick: () => fenetre.remove() },
+      el("div", { class: "boite" },
+        el("div", { class: "ico" }, ico),
+        el("div", { class: "sur" }, sur),
+        el("div", { class: "nom" }, nom),
+        el("button", { class: "btn" }, "Continuer")
+      )
+    );
+    document.body.append(fenetre);
+  }
+
+  // ---------- Calculs de progression (tout est déduit des données) ----------
+
+  const cleQuete = (chapitre, idQuete) => `${chapitre}-${idQuete}`;
+
+  function faits() {
+    return (etat.fait[programme.id] ||= {});
+  }
+
+  function tests() {
+    return (etat.tests[programme.id] ||= []);
+  }
+
+  function arme() {
+    return programme.armes.find(a => a.id === etat.profil.arme) || null;
+  }
+
+  function chapitreFini(numero) {
+    return programme.seances.every(s => faits()[cleQuete(numero, s.id)]);
+  }
+
+  function nbRecords() {
+    // Nombre de fois où un résultat a battu tous les précédents.
+    const plusHaut = programme.test.meilleur !== "bas";
+    let meilleur = null, n = 0;
+    for (const t of tests()) {
+      if (meilleur !== null && (plusHaut ? t.valeur > meilleur : t.valeur < meilleur)) n++;
+      if (meilleur === null || (plusHaut ? t.valeur > meilleur : t.valeur < meilleur)) meilleur = t.valeur;
+    }
+    return n;
+  }
+
+  function calculXp() {
+    const r = config.xp;
+    const a = arme();
+    let xp = 0;
+    for (const sem of programme.semaines) {
+      for (const s of programme.seances) {
+        if (!faits()[cleQuete(sem.numero, s.id)]) continue;
+        xp += r.quete;
+        if (a && s.stats[a.stat]) xp += r.bonusArme;
+      }
+      if (chapitreFini(sem.numero)) xp += r.chapitre;
+    }
+    const joursTest = new Set(tests().map(t => t.date)).size;
+    xp += joursTest * r.epreuve + nbRecords() * r.record;
+    return xp;
+  }
+
+  function rangPour(xp) {
+    let rang = config.rangs[0], suivant = null;
+    for (let i = 0; i < config.rangs.length; i++) {
+      if (xp >= config.rangs[i].xp) { rang = config.rangs[i]; suivant = config.rangs[i + 1] || null; }
+    }
+    return { rang, suivant };
+  }
+
+  function calculStats() {
+    const valeurs = {}, max = {};
+    for (const st of programme.stats) { valeurs[st.id] = 0; max[st.id] = 0; }
+    for (const sem of programme.semaines) {
+      for (const s of programme.seances) {
+        const fait = faits()[cleQuete(sem.numero, s.id)];
+        for (const [id, pts] of Object.entries(s.stats)) {
+          max[id] += pts;
+          if (fait) valeurs[id] += pts;
+        }
+      }
+    }
+    return { valeurs, max };
+  }
+
+  function nbQuetes() {
+    return Object.keys(faits()).length;
+  }
+
+  function listeSucces(xp) {
+    const total = programme.semaines.length * programme.seances.length;
+    const n = nbQuetes();
+    const chapitres = programme.semaines.filter(s => chapitreFini(s.numero)).length;
+    const rangs = config.rangs.map(r => r.nom);
+    const { rang } = rangPour(xp);
+    const niveauRang = rangs.indexOf(rang.nom);
+    return [
+      { id: "premiere",  ico: "🥾", nom: "Premier pas",      ok: n >= 1 },
+      { id: "chapitre",  ico: "📘", nom: "Chapitre bouclé",  ok: chapitres >= 1 },
+      { id: "epreuve",   ico: "📏", nom: "Première épreuve", ok: tests().length >= 1 },
+      { id: "record",    ico: "🏆", nom: "Record battu",     ok: nbRecords() >= 1 },
+      { id: "moitie",    ico: "⚔️", nom: "Mi-parcours",      ok: n >= Math.ceil(total / 2) },
+      { id: "titulaire", ico: "⭐", nom: "Titulaire",        ok: niveauRang >= rangs.indexOf("Titulaire") },
+      { id: "crack",     ico: "💎", nom: "Crack",            ok: niveauRang >= rangs.indexOf("Crack") },
+      { id: "complet",   ico: "🏁", nom: "Programme fini",   ok: n >= total },
+      { id: "legende",   ico: "👑", nom: "Légende",          ok: niveauRang >= rangs.indexOf("Légende") }
+    ];
+  }
+
+  function chapitreEnCours() {
+    for (const s of programme.semaines) if (!chapitreFini(s.numero)) return s.numero;
+    return programme.semaines[programme.semaines.length - 1].numero;
+  }
+
+  function prochaineQuete() {
+    for (const sem of programme.semaines) {
+      for (const s of programme.seances) {
+        if (!faits()[cleQuete(sem.numero, s.id)]) return { sem, s };
+      }
+    }
+    return null;
+  }
+
+  // Après une action : XP gagnée, nouveau rang, succès débloqués.
+  function apresAction(xpAvant, messageXp) {
+    const xpApres = calculXp();
+    const gain = xpApres - xpAvant;
+    if (gain > 0) toast(`${messageXp} · +${gain} XP`);
+
+    const vus = (etat.vus[programme.id] ||= []);
+    for (const b of listeSucces(xpApres)) {
+      if (b.ok && !vus.includes(b.id)) {
+        vus.push(b.id);
+        toast(`${b.ico} Succès débloqué : ${b.nom}`, true);
+      }
+    }
+    sauver();
+
+    const avant = rangPour(xpAvant).rang, apres = rangPour(xpApres).rang;
+    if (apres.xp > avant.xp) celebrer("Nouveau rang", apres.icone, apres.nom);
+  }
+
+  // ---------- Écran : création du joueur ----------
 
   function ecranProfil() {
     btnProfil.hidden = true;
@@ -84,229 +227,366 @@
 
     const champ = el("input", {
       type: "text", id: "prenom", maxlength: "30", autocomplete: "given-name",
-      placeholder: "Ton prénom", value: etat.profil ? etat.profil.prenom : ""
+      placeholder: "Ton prénom ou ton surnom", value: etat.profil ? etat.profil.prenom : ""
     });
 
-    const valider = el("button", { class: "btn large", disabled: !posteChoisi }, "C'est parti !");
+    const valider = el("button", { class: "btn large", disabled: !posteChoisi }, "Suivant : choisir mon arme");
 
-    const grille = el("div", { class: "postes" },
-      postes.map(p => {
+    const grille = el("div", { class: "grille" },
+      config.postes.map(p => {
         const b = el("button", {
-          class: "poste" + (p.id === posteChoisi ? " actif" : ""),
-          type: "button",
+          class: "choix" + (p.id === posteChoisi ? " actif" : ""), type: "button",
           onclick: () => {
             posteChoisi = p.id;
-            grille.querySelectorAll(".poste").forEach(x => x.classList.remove("actif"));
+            grille.querySelectorAll(".choix").forEach(x => x.classList.remove("actif"));
             b.classList.add("actif");
             valider.disabled = false;
           }
-        }, el("span", {}, p.icone), p.nom);
+        }, el("span", { class: "ico" }, p.icone), p.nom);
         return b;
       })
     );
 
-    valider.addEventListener("click", () => {
-      etat.profil = { prenom: champ.value.trim(), poste: posteChoisi };
+    valider.addEventListener("click", async () => {
+      const ancienPoste = etat.profil && etat.profil.poste;
+      etat.profil = {
+        prenom: champ.value.trim(),
+        poste: posteChoisi,
+        arme: ancienPoste === posteChoisi ? etat.profil.arme : null
+      };
       sauver();
-      demarrer();
+      await chargerProgramme();
+      ecranArme();
     });
 
     app.replaceChildren(
-      el("h2", {}, "Bienvenue !"),
-      el("p", { class: "muted" }, "Choisis ton poste pour recevoir ton programme de travail individuel."),
-      el("label", { for: "prenom" }, "Prénom (facultatif)"),
+      el("p", { class: "small muted", style: "letter-spacing:.15em;text-transform:uppercase;margin:0" }, "Le programme commence"),
+      el("h2", {}, "Seul le meilleur deviendra un crack."),
+      el("p", { class: "muted" }, "Des quêtes, de l'XP, des rangs. Ton seul rival, c'est toi d'hier. Chaque séance te rend plus fort."),
+      el("label", { for: "prenom" }, "Ton nom de joueur"),
       champ,
       el("label", {}, "Ton poste"),
       grille,
       valider
     );
+    window.scrollTo(0, 0);
   }
 
-  // ---------- Écran : programme ----------
+  function ecranArme() {
+    btnProfil.hidden = true;
+    let choisie = etat.profil.arme;
+    const valider = el("button", { class: "btn large", disabled: !choisie }, "Entrer dans le programme");
 
-  function cleSeance(semaine, idSeance) {
-    return `${semaine}-${idSeance}`;
-  }
-
-  function faitsDuPoste() {
-    const id = programme.id;
-    if (!etat.fait[id]) etat.fait[id] = {};
-    return etat.fait[id];
-  }
-
-  function testsDuPoste() {
-    const id = programme.id;
-    if (!etat.tests[id]) etat.tests[id] = [];
-    return etat.tests[id];
-  }
-
-  function semaineEnCours() {
-    // Première semaine qui n'est pas terminée.
-    const faits = faitsDuPoste();
-    for (const s of programme.semaines) {
-      const toutes = programme.seances.every(x => faits[cleSeance(s.numero, x.id)]);
-      if (!toutes) return s.numero;
-    }
-    return programme.semaines[programme.semaines.length - 1].numero;
-  }
-
-  function ecranProgramme() {
-    btnProfil.hidden = false;
-    const faits = faitsDuPoste();
-    const total = programme.semaines.length * programme.seances.length;
-    const nbFaits = Object.keys(faits).length;
-    const pct = Math.round((nbFaits / total) * 100);
-    const prenom = etat.profil.prenom;
-    const infoPoste = postes.find(p => p.id === programme.id) || {};
-
-    // En-tête et progression
-    const entete = el("section", {},
-      el("h2", {}, prenom ? `Salut ${prenom} ${infoPoste.icone || ""}` : `${infoPoste.icone || ""} ${programme.nom}`),
-      el("p", { class: "muted" }, programme.description),
-      el("div", { class: "progression" }, el("div", { style: `width:${pct}%` })),
-      el("p", { class: "small muted" }, `${nbFaits} séance${nbFaits > 1 ? "s" : ""} sur ${total} · ${pct} %`)
-    );
-
-    // Onglets des semaines
-    const onglets = el("div", { class: "onglets", role: "tablist" },
-      programme.semaines.map(s => {
-        const finie = programme.seances.every(x => faits[cleSeance(s.numero, x.id)]);
-        return el("button", {
-          class: "onglet" + (s.numero === semaineActive ? " actif" : ""),
-          role: "tab",
-          onclick: () => { semaineActive = s.numero; ecranProgramme(); }
-        }, `Sem. ${s.numero}`, finie ? el("span", { class: "ok" }, " ✓") : null);
+    const liste = el("div", { class: "liste-armes" },
+      programme.armes.map(a => {
+        const stat = programme.stats.find(s => s.id === a.stat);
+        const b = el("button", {
+          class: "choix" + (a.id === choisie ? " actif" : ""), type: "button",
+          onclick: () => {
+            choisie = a.id;
+            liste.querySelectorAll(".choix").forEach(x => x.classList.remove("actif"));
+            b.classList.add("actif");
+            valider.disabled = false;
+          }
+        }, `${stat.icone} ${a.nom}`, el("small", {}, `${a.description} Bonus d'XP sur les quêtes ${stat.nom}.`));
+        return b;
       })
     );
 
-    const semaine = programme.semaines.find(s => s.numero === semaineActive);
+    valider.addEventListener("click", () => {
+      etat.profil.arme = choisie;
+      sauver();
+      demarrer();
+    });
 
-    const consigne = el("div", { class: "carte consigne" },
-      el("h3", {}, `Semaine ${semaine.numero} : ${semaine.focus}`),
-      el("div", {}, semaine.consigne)
+    app.replaceChildren(
+      el("h2", {}, "Choisis ton arme"),
+      el("p", { class: "muted" }, "Chaque crack a une arme qui le rend unique. Choisis la tienne : les quêtes qui la renforcent rapportent plus d'XP."),
+      liste,
+      valider,
+      el("button", { class: "btn secondaire large", onclick: ecranProfil }, "Retour")
+    );
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Écran principal ----------
+
+  function blocJoueur(xp) {
+    const info = config.postes.find(p => p.id === programme.id) || {};
+    const { rang, suivant } = rangPour(xp);
+    const a = arme();
+    const pct = suivant ? Math.round(((xp - rang.xp) / (suivant.xp - rang.xp)) * 100) : 100;
+
+    return el("section", { class: "carte joueur" },
+      el("div", { class: "joueur-tete" },
+        el("div", { class: "avatar" }, info.icone || "⚽"),
+        el("div", {},
+          el("div", { class: "joueur-nom" }, etat.profil.prenom || "Joueur mystère"),
+          el("span", { class: "rang" }, `${rang.icone} ${rang.nom}`),
+          el("div", { class: "small muted" }, programme.nom)
+        )
+      ),
+      el("div", { class: "xp-ligne" },
+        el("span", {}, `${xp} XP`),
+        el("span", {}, suivant ? `${suivant.icone} ${suivant.nom} à ${suivant.xp} XP` : "Rang maximum atteint")
+      ),
+      el("div", { class: "barre or" }, el("div", { style: `width:${pct}%` })),
+      a ? el("div", { class: "arme" }, "Arme : ", el("strong", {}, a.nom), ` · ${a.description}`) : null
+    );
+  }
+
+  function blocFunfact() {
+    const pour = funfacts.filter(f => f.postes.includes(programme.id) || f.postes.includes("tous"));
+    if (!pour.length) return null;
+    const jour = Math.floor(Date.now() / 86400000);
+    const f = pour[(jour + decalageFait) % pour.length];
+    return el("section", { class: "carte funfact" },
+      el("h3", {}, "💡 Le savais-tu ?"),
+      el("div", {}, f.fait),
+      el("div", { class: "axe" }, "➜ ", f.axe),
+      el("button", { class: "link", style: "margin-top:6px", onclick: () => { decalageFait++; ecranPrincipal(); } }, "Un autre fun fact")
+    );
+  }
+
+  function blocQueteDuJour() {
+    const p = prochaineQuete();
+    if (!p) {
+      return el("section", { class: "carte quete-jour" },
+        el("h3", {}, "🏁 Programme terminé"),
+        el("div", {}, "Tu as accompli toutes les quêtes. Recommence l'épreuve pour battre encore ton record !")
+      );
+    }
+    return el("section", { class: "carte quete-jour" },
+      el("h3", {}, "🎯 Prochaine quête"),
+      el("div", { class: "small muted" }, `Chapitre ${p.sem.numero} · ${p.sem.chapitre}`),
+      el("div", { class: "nom" }, p.s.quete),
+      el("div", { class: "muted small" }, `${p.s.titre} · ${p.s.objectif}`),
+      el("button", {
+        class: "btn large",
+        onclick: () => {
+          chapitreActif = p.sem.numero;
+          ecranPrincipal();
+          const cible = document.getElementById("quete-" + p.s.id);
+          if (cible) { cible.open = true; cible.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        }
+      }, "Lancer la quête")
+    );
+  }
+
+  function blocStats() {
+    const { valeurs, max } = calculStats();
+    const a = arme();
+    return el("section", { class: "carte" },
+      el("h3", {}, "📊 Tes stats"),
+      programme.stats.map(st => el("div", { class: "stat" },
+        el("span", {}, st.icone),
+        el("span", {}, st.nom, a && a.stat === st.id ? " ★" : ""),
+        el("span", { class: "val" }, `${valeurs[st.id]} / ${max[st.id]}`),
+        el("div", { class: "barre" }, el("div", { style: `width:${max[st.id] ? Math.round(valeurs[st.id] / max[st.id] * 100) : 0}%` }))
+      ))
+    );
+  }
+
+  function blocChapitres() {
+    const onglets = el("div", { class: "onglets", role: "tablist" },
+      programme.semaines.map(s => el("button", {
+        class: "onglet" + (s.numero === chapitreActif ? " actif" : ""), role: "tab",
+        onclick: () => { chapitreActif = s.numero; ecranPrincipal(); }
+      }, `Chap. ${s.numero}`, chapitreFini(s.numero) ? el("span", { class: "ok" }, " ✓") : null))
     );
 
-    // Séances de la semaine
-    const seances = programme.seances.map(s => {
-      const cle = cleSeance(semaine.numero, s.id);
-      const date = faits[cle];
+    const sem = programme.semaines.find(s => s.numero === chapitreActif);
+    const a = arme();
+    const r = config.xp;
 
-      const case_ = el("button", {
-        class: "btn",
-        style: date ? "background:#66706b" : "",
+    const intro = el("section", { class: "carte chapitre" },
+      el("h3", {}, `Chapitre ${sem.numero}`),
+      el("div", { class: "titre-chap" }, sem.chapitre),
+      el("div", {}, sem.histoire),
+      el("div", { class: "small muted", style: "margin-top:8px" }, `Consigne : ${sem.consigne}`),
+      el("div", { class: "small", style: "margin-top:6px;color:var(--or)" }, `Bonus de chapitre complet : +${r.chapitre} XP`)
+    );
+
+    const quetes = programme.seances.map(s => {
+      const cle = cleQuete(sem.numero, s.id);
+      const date = faits()[cle];
+      const bonus = a && s.stats[a.stat];
+      const xpQuete = r.quete + (bonus ? r.bonusArme : 0);
+
+      const action = el("button", {
+        class: date ? "btn secondaire" : "btn",
         onclick: (ev) => {
           ev.preventDefault();
-          if (faits[cle]) delete faits[cle];
-          else faits[cle] = aujourdhui();
-          sauver();
-          ecranProgramme();
+          const xpAvant = calculXp();
+          if (faits()[cle]) {
+            delete faits()[cle];
+            sauver();
+            ecranPrincipal();
+            return;
+          }
+          faits()[cle] = aujourdhui();
+          apresAction(xpAvant, `Quête accomplie : ${s.quete}`);
+          ecranPrincipal();
         }
-      }, date ? "Annuler" : "✓ Séance faite");
+      }, date ? "Annuler" : "⚔️ Quête accomplie");
 
-      return el("details", { class: "carte seance" + (date ? " faite" : "") },
+      return el("details", { class: "carte quete" + (date ? " faite" : ""), id: "quete-" + s.id },
         el("summary", {},
           el("span", { class: "lettre" }, date ? "✓" : s.id),
           el("span", { class: "titre" },
-            el("strong", {}, s.titre),
-            el("span", { class: "small muted" }, date ? `Faite le ${dateCourte(date)}` : s.objectif)
-          )
+            el("strong", {}, s.quete),
+            el("span", { class: "small muted" }, date ? `Accomplie le ${dateCourte(date)}` : s.titre)
+          ),
+          el("span", { class: "recompense" }, `+${xpQuete} XP`)
         ),
+        el("div", { class: "puces" },
+          Object.entries(s.stats).map(([id, pts]) => {
+            const st = programme.stats.find(x => x.id === id);
+            return el("span", { class: "puce" + (a && a.stat === id ? " arme" : "") }, `${st.icone} +${pts} ${st.nom}`);
+          })
+        ),
+        el("p", { class: "small muted", style: "margin:6px 0" }, `Objectif : ${s.objectif}`),
         s.exercices.map(x => el("div", { class: "exercice" },
           el("div", { class: "tete" }, el("span", {}, x.nom), el("span", { class: "dosage" }, x.dosage)),
           el("p", {}, x.description)
         )),
-        el("div", { style: "margin-top:12px" }, case_)
+        el("div", { style: "margin-top:12px" }, action)
       );
     });
 
-    app.replaceChildren(
-      entete,
-      onglets,
-      consigne,
-      ...seances,
-      blocTest(),
-      blocInfos()
-    );
+    return [onglets, intro, ...quetes];
   }
 
-  function blocTest() {
+  function blocEpreuve() {
     const t = programme.test;
-    const tests = testsDuPoste();
+    const liste = tests();
     const plusHaut = t.meilleur !== "bas";
-    const valeurs = tests.map(x => x.valeur);
+    const valeurs = liste.map(x => x.valeur);
     const record = valeurs.length ? (plusHaut ? Math.max(...valeurs) : Math.min(...valeurs)) : null;
+    const premier = liste.length ? liste[0].valeur : null;
 
-    const champ = el("input", {
-      type: "number", inputmode: "decimal", step: "any", min: "0",
-      placeholder: `Résultat (${t.unite})`
-    });
+    const champ = el("input", { type: "number", inputmode: "decimal", step: "any", min: "0", placeholder: `Résultat (${t.unite})` });
 
     const ajouter = el("button", {
       class: "btn",
       onclick: () => {
         const v = parseFloat(String(champ.value).replace(",", "."));
         if (isNaN(v)) { champ.focus(); return; }
-        tests.push({ date: aujourdhui(), valeur: v });
-        sauver();
-        ecranProgramme();
+        const xpAvant = calculXp();
+        const recordsAvant = nbRecords();
+        liste.push({ date: aujourdhui(), valeur: v });
+        apresAction(xpAvant, nbRecords() > recordsAvant ? "🏆 Nouveau record !" : "Épreuve enregistrée");
+        ecranPrincipal();
       }
-    }, "Ajouter");
+    }, "Valider");
 
-    const liste = el("ul", { class: "historique" },
-      tests.slice().reverse().map((x, i) => {
-        const indexReel = tests.length - 1 - i;
-        return el("li", {},
-          el("span", {}, dateCourte(x.date)),
-          el("span", { class: x.valeur === record ? "record" : "" },
-            `${x.valeur} ${t.unite}${x.valeur === record ? " 🏆" : ""}`,
-            el("button", {
-              class: "link danger", title: "Supprimer",
-              onclick: () => { tests.splice(indexReel, 1); sauver(); ecranProgramme(); }
-            }, "✕")
-          )
-        );
-      })
-    );
+    let rival = null;
+    if (liste.length >= 2) {
+      const ecart = record - premier;
+      const progres = plusHaut ? ecart : -ecart;
+      rival = el("div", { class: "rival" },
+        progres > 0
+          ? `🔥 Tu as battu ton rival : ${progres % 1 ? progres.toFixed(1) : progres} ${t.unite} de mieux que ta première épreuve.`
+          : "Ton rival (toi au départ) résiste encore. Continue les quêtes et retente l'épreuve !");
+    } else if (liste.length === 1) {
+      rival = el("div", { class: "rival" }, "Ton rival est enregistré : c'est toi aujourd'hui. Bats ce score la semaine prochaine.");
+    }
 
     return el("section", { class: "carte" },
-      el("h3", {}, `📏 Test : ${t.nom}`),
-      el("p", { class: "small muted" }, t.description),
+      el("h3", {}, "⚡ L'épreuve du rival"),
+      el("div", { style: "font-weight:700" }, t.nom),
+      el("p", { class: "small muted" }, t.description, ` Une fois par semaine : +${config.xp.epreuve} XP, et +${config.xp.record} XP à chaque record battu.`),
       el("div", { class: "test-saisie" }, champ, ajouter),
-      record != null ? el("p", { class: "small" }, "Record : ", el("span", { class: "record" }, `${record} ${t.unite}`)) : null,
-      tests.length ? liste : null
+      rival,
+      liste.length ? el("ul", { class: "historique" },
+        liste.slice().reverse().map((x, i) => {
+          const index = liste.length - 1 - i;
+          return el("li", {},
+            el("span", {}, dateCourte(x.date)),
+            el("span", { class: x.valeur === record ? "record" : "" },
+              `${x.valeur} ${t.unite}${x.valeur === record ? " 🏆" : ""}`,
+              el("button", { class: "link danger", title: "Supprimer", onclick: () => { liste.splice(index, 1); sauver(); ecranPrincipal(); } }, "✕")
+            )
+          );
+        })
+      ) : null
+    );
+  }
+
+  function blocSucces(xp) {
+    const liste = listeSucces(xp);
+    const nb = liste.filter(b => b.ok).length;
+    return el("section", { class: "carte" },
+      el("h3", {}, `🏅 Succès ${nb}/${liste.length}`),
+      el("div", { class: "succes" },
+        liste.map(b => el("div", { class: "badge" + (b.ok ? " ok" : "") }, el("span", { class: "ico" }, b.ico), b.nom))
+      )
     );
   }
 
   function blocInfos() {
     return el("section", { class: "carte" },
-      el("h3", {}, "🎒 Matériel"),
-      el("ul", { class: "conseils" }, programme.materiel.map(m => el("li", {}, m))),
-      el("h3", { style: "margin-top:14px" }, "💡 Conseils"),
-      el("ul", { class: "conseils" }, programme.conseils.map(c => el("li", {}, c)))
+      el("details", { class: "infos" },
+        el("summary", {}, "🎒 Matériel et conseils"),
+        el("ul", { class: "conseils" }, programme.materiel.map(m => el("li", {}, m))),
+        el("ul", { class: "conseils", style: "margin-top:10px" }, programme.conseils.map(c => el("li", {}, c)))
+      )
+    );
+  }
+
+  function ecranPrincipal() {
+    btnProfil.hidden = false;
+    const xp = calculXp();
+    app.replaceChildren(
+      blocJoueur(xp),
+      blocQueteDuJour(),
+      blocFunfact(),
+      blocStats(),
+      ...blocChapitres(),
+      blocEpreuve(),
+      blocSucces(xp),
+      blocInfos()
     );
   }
 
   // ---------- Démarrage ----------
 
+  async function chargerProgramme() {
+    const info = config.postes.find(p => p.id === etat.profil.poste);
+    programme = await lireJson("programmes/" + info.fichier);
+  }
+
   async function demarrer() {
     try {
-      if (!postes.length) postes = (await lireJson("programmes/index.json")).postes;
+      if (!config) {
+        config = await lireJson("programmes/index.json");
+        if (config.funfacts) {
+          try { funfacts = (await lireJson("programmes/" + config.funfacts)).funfacts; } catch (e) { funfacts = []; }
+        }
+      }
 
-      if (!etat.profil || !postes.some(p => p.id === etat.profil.poste)) {
+      if (!etat.profil || !config.postes.some(p => p.id === etat.profil.poste)) {
         ecranProfil();
         return;
       }
 
-      const info = postes.find(p => p.id === etat.profil.poste);
-      programme = await lireJson("programmes/" + info.fichier);
-      semaineActive = semaineEnCours();
-      ecranProgramme();
+      await chargerProgramme();
+      if (!arme()) { ecranArme(); return; }
+
+      // Les succès déjà acquis (ancienne version) ne déclenchent pas de notification.
+      if (!etat.vus[programme.id]) {
+        etat.vus[programme.id] = listeSucces(calculXp()).filter(b => b.ok).map(b => b.id);
+        sauver();
+      }
+
+      chapitreActif = chapitreEnCours();
+      ecranPrincipal();
       window.scrollTo(0, 0);
     } catch (e) {
       app.replaceChildren(
-        el("div", { class: "carte consigne" },
+        el("div", { class: "carte" },
           el("strong", {}, "Impossible de charger les programmes."),
-          el("p", { class: "small" }, "La page doit être ouverte depuis un site web (pas en double-cliquant sur le fichier). Détail : " + e.message)
+          el("p", { class: "small muted" }, "La page doit être ouverte depuis un site web (pas en double-cliquant sur le fichier). Détail : " + e.message)
         )
       );
     }
@@ -315,7 +595,7 @@
   btnProfil.addEventListener("click", ecranProfil);
 
   btnReset.addEventListener("click", () => {
-    if (!confirm("Effacer ta progression et tes tests sur ce téléphone ?")) return;
+    if (!confirm("Effacer ta progression, tes épreuves et tes succès sur ce téléphone ?")) return;
     etat = etatVide();
     sauver();
     demarrer();
