@@ -606,6 +606,7 @@
     app.replaceChildren(
       blocJoueur(xp),
       blocQueteDuJour(),
+      blocInstallation(),
       blocFunfact(),
       blocStats(),
       ...blocChapitres(),
@@ -659,6 +660,54 @@
         )
       );
     }
+  }
+
+  // ---------- Installation sur l'écran d'accueil ----------
+
+  let invitationInstall = null;
+  const dejaInstallee = () =>
+    window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function blocInstallation() {
+    if (dejaInstallee()) return null;
+    let contenu;
+    if (invitationInstall) {
+      contenu = el("button", {
+        class: "btn large",
+        onclick: async () => {
+          invitationInstall.prompt();
+          await invitationInstall.userChoice;
+          invitationInstall = null;
+          if (programme && etat.profil && arme()) ecranPrincipal();
+        }
+      }, "📲 Installer l'appli");
+    } else if (estIOS) {
+      contenu = el("p", { class: "small", style: "margin:0" },
+        "Sur iPhone : ouvre cette page dans Safari, touche le bouton Partager (le carré avec une flèche vers le haut), puis « Sur l'écran d'accueil ».");
+    } else {
+      contenu = el("p", { class: "small", style: "margin:0" },
+        "Dans Chrome : ouvre le menu ⋮ en haut à droite, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».");
+    }
+    return el("section", { class: "carte" }, el("h3", {}, "📲 Mets l'appli sur ton téléphone"), contenu);
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    invitationInstall = e;
+    if (programme && etat.profil && arme() && Array.isArray(etat.profil.materiel)) ecranPrincipal();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    invitationInstall = null;
+    toast("📲 Appli installée !", true);
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
   }
 
   btnProfil.addEventListener("click", ecranProfil);
